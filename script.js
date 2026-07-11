@@ -1,149 +1,116 @@
-const scriptURL =
-  "https://script.google.com/macros/s/AKfycbxpFxU1gwFhb9ekm9O-Su4oBOKO7jGrvf9Uqhg264nMSmkC5aI17eCJ-XuZZFQ-KQoG/exec";
+/* ── Gallery images ── */
+const images = [
+  'bilder/foto1.jpeg',
+  'bilder/foto2.jpeg',
+  'bilder/foto3.jpeg',
+  'bilder/foto4.jpeg',
+  'bilder/foto5.jpeg',
+  'bilder/foto6.jpeg',
+  'bilder/foto7.jpeg',
+  'bilder/foto8.jpeg',
+  'bilder/foto9.jpeg',
+  'bilder/foto10.jpeg',
+];
 
-const form = document.getElementById("teamForm");
-const formAlert = document.getElementById("formAlert");
+/* ── Slideshow ── */
+const track  = document.getElementById('track');
+const dots   = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
 
-const modal = document.getElementById("successModal");
-const closeModalBtn = document.getElementById("closeModal");
-const modalTitle = modal.querySelector("h3");
-const modalText = modal.querySelector("p");
+let current = 0;
+let timer;
 
-const fridayOption = document.getElementById("fridayOption");
-const saturdayOption = document.getElementById("saturdayOption");
-const fridayText = document.getElementById("fridayText");
-const saturdayText = document.getElementById("saturdayText");
+(function build() {
+  images.forEach((src, i) => {
+    /* Slide */
+    const slide = document.createElement('div');
+    slide.className = 'gallery-slide';
 
-let teams = [];
+    const bg = document.createElement('div');
+    bg.className = 'gallery-slide-bg';
+    bg.style.backgroundImage = `url(${src})`;
 
-function loadTeamsFromSheet() {
-  const oldScript = document.getElementById("teamsJsonpScript");
-  if (oldScript) oldScript.remove();
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'GingerSummer turnering';
+    img.loading = 'lazy';
 
-  const script = document.createElement("script");
-  script.id = "teamsJsonpScript";
-  script.src = scriptURL + "?callback=handleTeams&_=" + Date.now();
-  document.body.appendChild(script);
+    slide.appendChild(bg);
+    slide.appendChild(img);
+    track.appendChild(slide);
+
+    /* Dot */
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Bilete ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dots.appendChild(dot);
+  });
+})();
+
+function goTo(n) {
+  current = (n + images.length) % images.length;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  document.querySelectorAll('.dot').forEach((d, i) =>
+    d.classList.toggle('active', i === current)
+  );
+  clearInterval(timer);
+  timer = setInterval(() => goTo(current + 1), 3000);
 }
 
-function handleTeams(data) {
-  teams = Array.isArray(data) ? data : [];
-  renderTeams();
-}
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
 
-function getDayCounts() {
-  const fridayCount = teams.filter(t => t.day === "27.03 – 18:00").length;
-  const saturdayCount = teams.filter(t => t.day === "28.03 – 11:00").length;
-  return { fridayCount, saturdayCount };
-}
-
-function updateDayAvailability() {
-  const { fridayCount, saturdayCount } = getDayCounts();
-
-  const fridayInput = fridayOption.querySelector('input[name="day"]');
-  const saturdayInput = saturdayOption.querySelector('input[name="day"]');
-
-  fridayOption.classList.remove("full");
-  saturdayOption.classList.remove("full");
-  fridayInput.disabled = false;
-  saturdayInput.disabled = false;
-
-  if (fridayText) {
-    fridayText.textContent = `Fredag 27. mars – 18:00`;
-  }
-
-  if (saturdayText) {
-    saturdayText.textContent = `Laurdag 28. mars – 11:00`;
-  }
-
-  if (fridayCount >= 15) {
-    fridayOption.classList.add("full");
-    fridayInput.disabled = true;
-    fridayText.textContent = "Fredag 27. mars – 18:00 (FULLTEIKNA)";
-  }
-
-  if (saturdayCount >= 15) {
-    saturdayOption.classList.add("full");
-    saturdayInput.disabled = true;
-    saturdayText.textContent = "Laurdag 28. mars – 11:00 (FULLTEIKNA)";
-  }
-}
-
-function renderTeams() {
-  updateDayAvailability();
-}
-
-loadTeamsFromSheet();
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  formAlert.textContent = "";
-
-  const selectedDay = document.querySelector('input[name="day"]:checked');
-  if (!selectedDay) {
-    formAlert.textContent = "Vel kva dag laget stiller.";
-    return;
-  }
-
-  const teamName = form.teamName.value.trim();
-  const player1 = form.player1.value.trim();
-  const player2 = form.player2.value.trim();
-  const day = selectedDay.value;
-
-  if (!teamName || !player1 || !player2) {
-    formAlert.textContent = "Fyll inn lagnamn og begge spelarar.";
-    return;
-  }
-
-  const { fridayCount, saturdayCount } = getDayCounts();
-
-  if (day === "27.03 – 18:00" && fridayCount >= 15) {
-    formAlert.textContent = "Fredag er fullteikna.";
-    return;
-  }
-
-  if (day === "28.03 – 11:00" && saturdayCount >= 15) {
-    formAlert.textContent = "Laurdag er fullteikna.";
-    return;
-  }
-
-  modal.classList.add("active");
-  modalTitle.textContent = "Sender påmelding...";
-  modalText.innerHTML = `<div class="spinner"></div>`;
-  closeModalBtn.style.display = "none";
-
-  const formData = new FormData();
-  formData.append("teamName", teamName);
-  formData.append("player1", player1);
-  formData.append("player2", player2);
-  formData.append("day", day);
-
-  try {
-    await fetch(scriptURL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formData
-    });
-
-    modalTitle.textContent = "Påmelding registrert 🎉";
-    modalText.textContent = "Hugs å vippse 700 kr til Eivind for å stadfeste påmeldinga.";
-    closeModalBtn.style.display = "inline-block";
-
-    form.reset();
-
-    setTimeout(() => {
-      loadTeamsFromSheet();
-    }, 1000);
-
-  } catch (error) {
-    console.error(error);
-    modalTitle.textContent = "Noko gjekk gale";
-    modalText.textContent = "Prøv igjen om litt.";
-    closeModalBtn.style.display = "inline-block";
-  }
+/* Touch / swipe support */
+let touchX = null;
+track.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+track.addEventListener('touchend',   e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+  touchX = null;
 });
 
-closeModalBtn.addEventListener("click", () => {
-  modal.classList.remove("active");
+goTo(0);
+
+/* ── Mobile hamburger ── */
+const burger  = document.getElementById('burger');
+const drawer  = document.getElementById('drawer');
+
+burger.addEventListener('click', () => {
+  const open = drawer.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  drawer.setAttribute('aria-hidden', String(!open));
 });
 
+drawer.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => {
+    drawer.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+  })
+);
+
+/* ── Active nav link on scroll ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-links a, .nav-drawer a');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => {
+        a.style.color = '';
+        a.style.opacity = '';
+        if (a.getAttribute('href') === '#' + entry.target.id) {
+          a.style.color = 'var(--orange)';
+          a.style.opacity = '1';
+        }
+      });
+    }
+  });
+}, { threshold: 0.35 });
+
+sections.forEach(s => observer.observe(s));
