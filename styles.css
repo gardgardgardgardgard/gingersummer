@@ -496,93 +496,32 @@ body {
 .sponsors .logo-marcel     { width: 300px;  height: auto; max-width: 90%; }
 
 /* ══════════════════════════════════════════
-   GALLERI – slideshow
+   GALLERI – photo grid
 ══════════════════════════════════════════ */
-.gallery {
-  position: relative;
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
   margin-top: 2.5rem;
+}
+
+.photo-cell {
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
 }
 
-.gallery-track {
-  display: flex;
-  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-
-/* Each slide: blurred bg + contained image on top */
-.gallery-slide {
-  position: relative;
-  min-width: 100%;
-  height: clamp(320px, 55vw, 640px);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.gallery-slide-bg {
-  position: absolute;
-  inset: -60px;             /* overshoot to hide blur edges without transform */
-  background-size: cover;
-  background-position: center;
-  filter: blur(28px) brightness(0.45) saturate(0.7);
-}
-
-.gallery-slide img {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.photo-cell img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
-/* Prev / Next buttons */
-.gallery-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  background: rgba(255,255,255,0.14);
-  backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(255,255,255,0.25);
-  color: white;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background var(--transition), transform var(--transition);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.gallery-btn:hover {
-  background: rgba(255,255,255,0.28);
-  transform: translateY(-50%) scale(1.08);
-}
-.gallery-prev { left: 1.5rem; }
-.gallery-next { right: 1.5rem; }
-
-/* Dots */
-.gallery-dots {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  padding: 1.4rem 0 0.4rem;
-}
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.3);
-  cursor: pointer;
-  transition: background var(--transition), transform var(--transition);
-  border: none;
-  padding: 0;
-}
-.dot.active {
-  background: white;
-  transform: scale(1.5);
+.photo-cell:hover img {
+  transform: scale(1.04);
 }
 
 /* ══════════════════════════════════════════
@@ -686,7 +625,7 @@ body {
   .sponsors .logo-onlinegolf { width: 75vw; max-width: 75vw; }
   .sponsors .logo-marcel     { width: 62vw; max-width: 62vw; }
 
-  .gallery-btn { display: none; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
 
   .general { padding: 1.4rem; }
 }
