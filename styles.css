@@ -199,49 +199,6 @@ body {
 .btn-primary:hover,
 .btn-ghost:hover { transform: translateY(-2px); opacity: 0.9; }
 
-/* Hero sponsor strip */
-.hero-sponsors {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-}
-
-.hero-sponsors-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.hero-sponsors-logos {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.6rem;
-  width: 100%;
-}
-
-.hero-sponsors-logos img {
-  object-fit: contain;
-  filter: grayscale(15%) opacity(0.85);
-  transition: filter var(--transition), transform var(--transition);
-}
-.hero-sponsors-logos img:hover {
-  filter: none;
-  transform: scale(1.04);
-}
-
-/* Per-logo sizing: hero strip */
-.hero-sponsors-logos .logo-sunnfjord  { width: 130px;  height: auto; }
-.hero-sponsors-logos .logo-onlinegolf { width: 260px;  height: auto; max-width: 90%; }
-.hero-sponsors-logos .logo-marcel     { width: 200px;  height: auto; max-width: 90%; }
-
 /* ══════════════════════════════════════════
    SECTIONS – shared
 ══════════════════════════════════════════ */
@@ -381,20 +338,13 @@ body {
 
   .section { padding: 4rem 0; }
 
-  /* Hero: tighter so sponsors are visible without scrolling */
+  /* Hero: tighter on small screens */
   .hero {
     padding-top: calc(var(--nav-h) + 1.2rem);
     padding-bottom: 2rem;
   }
   .hero-content { gap: 0.9rem; }
   .hero-logo    { height: 58px; }
-  .hero-sponsors { margin-top: 1.6rem; padding-top: 1.4rem; gap: 0.7rem; }
-  .hero-sponsors-logos { gap: 1.1rem; }
-
-  /* Hero per-logo mobile */
-  .hero-sponsors-logos .logo-sunnfjord  { width: 150px; }
-  .hero-sponsors-logos .logo-onlinegolf { width: 58vw; }
-  .hero-sponsors-logos .logo-marcel     { width: 46vw; }
 
   /* Sponsors section per-logo mobile */
   .sponsors { gap: 2.5rem; }
