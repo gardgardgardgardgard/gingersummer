@@ -14,7 +14,6 @@
   --border:    rgba(0,0,0,0.09);
   --max-w:     1040px;
   --nav-h:     60px;
-  --radius:    18px;
   --transition: 0.25s ease;
 }
 
@@ -197,39 +196,8 @@ body {
   border: 1.5px solid rgba(0,0,0,0.25);
   color: var(--ink);
 }
-.btn-signup {
-  display: inline-block;
-  padding: 0.85rem 2rem;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  background: var(--green);
-  color: var(--white);
-  transition: transform var(--transition), opacity var(--transition);
-  cursor: pointer;
-}
-
 .btn-primary:hover,
-.btn-ghost:hover,
-.btn-signup:hover { transform: translateY(-2px); opacity: 0.9; }
-
-.program-signup { margin-top: 2.5rem; display: inline-block; }
-
-.hero-gallery-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--green);
-  border-bottom: 1px solid rgba(45, 139, 71, 0.35);
-  padding-bottom: 1px;
-  transition: color var(--transition), border-color var(--transition);
-}
-.hero-gallery-link:hover {
-  color: var(--orange);
-  border-color: rgba(201, 77, 38, 0.4);
-}
+.btn-ghost:hover { transform: translateY(-2px); opacity: 0.9; }
 
 /* Hero sponsor strip */
 .hero-sponsors {
@@ -278,12 +246,9 @@ body {
    SECTIONS – shared
 ══════════════════════════════════════════ */
 .section { padding: 6rem 0; }
-.section-white { background: var(--white); }
-.section-dark  { background: var(--green-dk); }
+.section-dark { background: var(--green-dk); }
 
 .section + .section { border-top: 1px solid var(--border); }
-.section-white + .section,
-.section + .section-white,
 .section + .section-dark,
 .section-dark + .section { border-top: none; }
 
@@ -306,186 +271,6 @@ body {
   margin-bottom: 0.8rem;
 }
 .section-title-light { color: var(--white); }
-
-.section-lead {
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  color: var(--muted);
-  max-width: 56ch;
-  margin-bottom: 3.5rem;
-}
-
-/* ══════════════════════════════════════════
-   PROGRAM – schedule
-══════════════════════════════════════════ */
-.schedule {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  gap: 0 3rem;
-  margin-bottom: 4rem;
-}
-
-.schedule-divider {
-  background: var(--border);
-  width: 1px;
-}
-
-.schedule-date {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1.8rem;
-}
-.date-weekday {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--orange);
-}
-.date-num {
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.schedule-events { display: flex; flex-direction: column; gap: 1.6rem; }
-
-.event {
-  display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 0 1.2rem;
-  align-items: start;
-}
-
-.event-time {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
-  padding-top: 0.25rem;
-  white-space: nowrap;
-}
-
-.event-info h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--green);
-  margin-bottom: 0.3rem;
-}
-.event-info p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
-
-/* ── Fact cards ── */
-.facts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.2rem;
-}
-
-.fact {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 1.6rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.fact-icon {
-  display: flex;
-  color: var(--green);
-}
-
-.fact h3 {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.fact p {
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.55;
-}
-.fact p small { font-size: 0.78rem; }
-.fact strong { color: var(--ink); }
-
-/* ══════════════════════════════════════════
-   REGLAR – formats
-══════════════════════════════════════════ */
-.formats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem;
-  margin-bottom: 2rem;
-}
-
-.format-card {
-  background: var(--cream);
-  border-radius: var(--radius);
-  padding: 1.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.format-label {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--orange);
-  border-bottom: 2px solid var(--orange);
-  padding-bottom: 2px;
-}
-
-.format-card p { font-size: 0.93rem; color: var(--muted); line-height: 1.6; }
-
-/* General rules box */
-.general {
-  background: var(--cream);
-  border-radius: var(--radius);
-  padding: 2rem 2rem;
-  margin-top: 1.2rem;
-}
-
-.general h3 {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--ink);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  margin-bottom: 1rem;
-}
-
-.general ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.2rem;
-}
-
-.general ul li {
-  font-size: 0.93rem;
-  color: var(--muted);
-  padding-left: 1.1rem;
-  position: relative;
-}
-.general ul li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--orange);
-  font-size: 0.8rem;
-}
-
-.general p {
-  font-size: 0.93rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.general a { color: var(--green); font-weight: 500; }
-.general a:hover { color: var(--orange); }
 
 /* ══════════════════════════════════════════
    SPONSORAR
@@ -514,14 +299,14 @@ body {
    GALLERI – photo grid
 ══════════════════════════════════════════ */
 .photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  column-count: 3;
+  column-gap: 6px;
   margin-top: 2.5rem;
 }
 
 .photo-cell {
-  aspect-ratio: 1 / 1;
+  break-inside: avoid;
+  margin-bottom: 6px;
   overflow: hidden;
   border-radius: 10px;
   background: rgba(255,255,255,0.05);
@@ -529,8 +314,7 @@ body {
 
 .photo-cell img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -586,12 +370,6 @@ body {
    RESPONSIVE
 ══════════════════════════════════════════ */
 
-/* Tablet – medium */
-@media (max-width: 860px) {
-  .facts  { grid-template-columns: 1fr 1fr; }
-  .formats { grid-template-columns: 1fr 1fr; }
-}
-
 /* Mobile */
 @media (max-width: 640px) {
   :root { --nav-h: 56px; }
@@ -602,22 +380,6 @@ body {
   .hero-logo  { height: 72px; }
 
   .section { padding: 4rem 0; }
-  .section-lead { margin-bottom: 2.5rem; }
-
-  /* Schedule stacks vertically */
-  .schedule {
-    grid-template-columns: 1fr;
-    gap: 2.5rem 0;
-  }
-  .schedule-divider {
-    width: 100%;
-    height: 1px;
-  }
-
-  .event { grid-template-columns: 80px 1fr; }
-
-  .facts   { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-  .formats { grid-template-columns: 1fr; }
 
   /* Hero: tighter so sponsors are visible without scrolling */
   .hero {
@@ -640,11 +402,6 @@ body {
   .sponsors .logo-onlinegolf { width: 75vw; max-width: 75vw; }
   .sponsors .logo-marcel     { width: 62vw; max-width: 62vw; }
 
-  .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
-
-  .general { padding: 1.4rem; }
-}
-
-@media (max-width: 400px) {
-  .facts { grid-template-columns: 1fr; }
+  .photo-grid { column-count: 2; column-gap: 4px; }
+  .photo-cell { margin-bottom: 4px; }
 }
