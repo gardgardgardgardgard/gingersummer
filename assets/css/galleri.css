@@ -1,0 +1,165 @@
+/* ── Sommar 2026: galleri og lysboks ── */
+
+.galleri-seksjon {
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) var(--sec);
+  background: var(--furu);
+}
+
+/* Rad-basert "justified" galleri: kvart bilete veks etter sideforholdet sitt,
+   så radene blir like høge og rekkjefølgja går frå venstre mot høgre. */
+.galleri {
+  --rad: 9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(.4rem, 1vw, .75rem);
+}
+@media (min-width: 700px) { .galleri { --rad: 13rem; } }
+@media (min-width: 1100px) { .galleri { --rad: 16rem; } }
+
+.galleri::after {
+  content: "";
+  flex-grow: 999;
+}
+
+.galleri li {
+  flex: var(--r) 1 calc(var(--r) * var(--rad));
+  min-width: 0;
+}
+.galleri .foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--r);
+  object-fit: cover;
+}
+
+.foto {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--furu-2);
+  cursor: zoom-in;
+}
+.foto img {
+  width: 100%;
+  transition: transform .6s var(--ease-out), opacity .3s;
+}
+@media (hover: hover) {
+  .foto:hover img { transform: scale(1.03); }
+}
+.foto:focus-visible { outline-offset: 2px; }
+
+.sponsorar-sommar .seksjon-tittel { font-size: var(--t-lg); margin-bottom: 2rem; }
+.sponsor-liste {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4.5rem);
+}
+.sponsor-liste img { width: auto; opacity: .9; }
+.sponsor-sunnfjord { height: clamp(3.25rem, 6vw, 4.25rem); }
+.sponsor-marcel { height: clamp(1.6rem, 3.2vw, 2.25rem); }
+.sponsor-onlinegolf { height: clamp(1.05rem, 2.1vw, 1.4rem); }
+
+/* Lysboks */
+
+.lysboks {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(8, 20, 10, .96);
+  color: var(--krem);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.lysboks::backdrop { background: rgba(8, 20, 10, .7); }
+.lysboks[open] { animation: lysboks-inn .25s var(--ease-out); }
+@keyframes lysboks-inn { from { opacity: 0; } to { opacity: 1; } }
+
+.lysboks-topp {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(.75rem, env(safe-area-inset-top)) clamp(.75rem, 3vw, 1.5rem) .75rem;
+  z-index: 2;
+}
+.lysboks-tal {
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 249, 239, .75);
+}
+
+.lysboks-scene {
+  margin: 0;
+  position: absolute;
+  inset: 3.75rem clamp(.5rem, 6vw, 5.5rem) 1.5rem;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+}
+.lysboks-bilete {
+  max-width: 100%;
+  max-height: calc(100dvh - 5.25rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--r-sm);
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity .2s, transform .3s var(--ease-out);
+}
+.lysboks-bilete.lastar { opacity: .35; }
+
+.lysboks-knapp {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 249, 239, .1);
+  color: var(--krem);
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.lysboks-knapp:hover { background: rgba(255, 249, 239, .2); }
+.lysboks-knapp svg {
+  width: 1.35rem; height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lysboks-forrige,
+.lysboks-neste {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.lysboks-forrige { left: clamp(.5rem, 1.5vw, 1.25rem); }
+.lysboks-neste { right: clamp(.5rem, 1.5vw, 1.25rem); }
+
+@media (hover: none) and (max-width: 700px) {
+  .lysboks-forrige, .lysboks-neste {
+    top: auto;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    transform: none;
+  }
+  .lysboks-scene { inset: 3.75rem .5rem 5rem; }
+  .lysboks-bilete { max-height: calc(100dvh - 8.75rem); }
+}

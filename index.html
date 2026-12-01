@@ -1,193 +1,322 @@
 <!doctype html>
 <html lang="nn">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GingerSummer 2026</title>
-  <link rel="icon" type="image/png" href="logo_transparent.png" />
-  <meta name="description" content="GingerSummer-turnering 2026 – 24.–25. juli, Sunnfjord Golfklubb." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GingerSummer Julecup 2026 – 19. desember på Børdi Golf</title>
+  <meta name="description" content="GingerSummer Julecup: scramble for lag på to, laurdag 19. desember på Børdi Golf i Førde. 15 lag, utan handicap. Påmeldinga opnar søndag 6. desember kl. 15.00." />
+  <meta name="theme-color" content="#0c2b11" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GingerSummer Julecup 2026" />
+  <meta property="og:description" content="Scramble for lag på to, 19. desember på Børdi Golf i Førde. Påmeldinga opnar 6. desember kl. 15.00." />
+  <meta property="og:image" content="https://www.gingersummer.no/assets/brand/og-julecup.jpg" />
+  <meta property="og:url" content="https://www.gingersummer.no/" />
+
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/brand/maskot-oransje.webp" as="image" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="assets/css/julecup.css" />
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/julecup.js" defer></script>
+  <script src="assets/js/vendor/qrcode.min.js" defer></script>
 </head>
 
 <body>
+  <a class="hopp-lenke" href="#innhald">Hopp til innhaldet</a>
 
-  <!-- ═══ NAV ═══ -->
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#topp" class="nav-brand">
-        <img src="logo_transparent.png" alt="GingerSummer" class="nav-logo" />
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-merke" href="./" aria-label="GingerSummer, til framsida">
+        <img src="assets/brand/gs-hatt-oransje.webp" alt="" width="700" height="436" />
       </a>
-      <nav class="nav-links" aria-label="Hovudmeny">
-        <a href="#sponsorar">Sponsorar</a>
-        <a href="#galleri">Galleri</a>
-      </nav>
-      <button class="nav-burger" id="burger" aria-label="Opne meny" aria-expanded="false">
+      <button class="nav-meny-knapp" type="button" aria-expanded="false" aria-controls="nav-lenker">
         <span></span><span></span><span></span>
+        <span class="visuelt-skjult">Meny</span>
       </button>
-    </div>
-    <div class="nav-drawer" id="drawer" aria-hidden="true">
-      <a href="#sponsorar">Sponsorar</a>
-      <a href="#galleri">Galleri</a>
+      <nav class="nav-lenker" id="nav-lenker" aria-label="Hovudmeny">
+        <a href="#turneringa">Turneringa</a>
+        <a href="#format">Format</a>
+        <a href="resultater/">Resultat</a>
+        <a href="sommar-2026/">Sommar 2026</a>
+        <a class="nav-cta" href="#pamelding">Meld på lag</a>
+      </nav>
     </div>
   </header>
 
-  <main id="topp">
+  <div class="kunngjering" data-kunngjering hidden>
+    <div class="wrap"><p data-kunngjering-tekst></p></div>
+  </div>
 
-    <!-- ═══ HERO ═══ -->
-    <section class="hero">
-      <div class="hero-content">
-        <img src="logo_transparent.png" alt="GingerSummer" class="hero-logo" />
-        <h1 class="hero-title">GingerSummer<br /><em>Turnering 2026</em></h1>
-        <p class="hero-meta">24.–25. juli &nbsp;·&nbsp; Sunnfjord Golfklubb</p>
-        <div class="hero-ctas">
-          <a href="#galleri" class="btn-primary">Sjå bilete</a>
-          <a href="https://www.instagram.com/gingersummer.no/" target="_blank" class="btn-ghost">Instagram ↗</a>
+  <main id="innhald">
+
+    <!-- ═══ Hero ═══ -->
+    <section class="hero" aria-labelledby="hero-tittel">
+      <canvas class="hero-sno" aria-hidden="true"></canvas>
+
+      <div class="wrap hero-inner">
+        <div class="hero-tekst">
+          <img class="hero-ordmerke inn inn-1" src="assets/brand/ordmerke-oransje.webp" alt="GingerSummer" width="900" height="294" />
+          <h1 class="display hero-tittel inn inn-2" id="hero-tittel">Julecup</h1>
+          <p class="hero-meta inn inn-3">Laurdag 19. desember på Børdi Golf i Førde</p>
+
+          <div class="nedteljing inn inn-4" data-nedteljing>
+            <!-- Før opning -->
+            <div class="nedteljing-for">
+              <p class="nedteljing-tittel">Påmeldinga opnar søndag 6. desember kl. 15.00</p>
+              <div class="nedteljing-tal" role="timer" aria-live="off">
+                <div class="eining"><span class="tal" data-del="d">00</span><span class="namn">dagar</span></div>
+                <div class="eining"><span class="tal" data-del="t">00</span><span class="namn">timar</span></div>
+                <div class="eining"><span class="tal" data-del="m">00</span><span class="namn">minutt</span></div>
+                <div class="eining"><span class="tal" data-del="s">00</span><span class="namn">sekund</span></div>
+              </div>
+              <p class="visuelt-skjult" data-nedteljing-sr></p>
+              <p class="plass-pille"><span class="plass-prikk" aria-hidden="true"></span><span data-ledige-for>15 lag får plass, fyrst til mølla</span></p>
+            </div>
+            <!-- Etter opning -->
+            <div class="nedteljing-etter">
+              <p class="nedteljing-tittel">Påmeldinga er open</p>
+              <p class="nedteljing-status"><span class="ledige-tal" data-ledige-tal>15</span> <span data-ledige-tekst>av 15 plassar er ledige</span></p>
+              <a class="knapp" href="#pamelding">Meld på laget ditt</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-maskot inn inn-maskot" aria-hidden="true">
+          <img src="assets/brand/maskot-oransje.webp" alt="" width="530" height="900" />
+        </div>
+      </div>
+
+      <svg class="hero-kant" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80V46C180 18 330 8 520 22s330 44 520 40 290-36 400-50v122z" />
+      </svg>
+    </section>
+
+    <!-- ═══ Turneringa ═══ -->
+    <section class="seksjon" id="turneringa" aria-labelledby="turneringa-tittel">
+      <div class="wrap turneringa">
+        <div class="turneringa-tekst">
+          <h2 class="seksjon-tittel" id="turneringa-tittel">Turneringa</h2>
+          <p class="ingress">Femten lag. To spelarar på kvart lag. Ingen handicap.</p>
+          <p>Julecupen er ein scramble: begge på laget slår, de vel det beste slaget og spelar vidare derifrå. Fyrst gruppespel, så sluttspel heilt til éin vinnar står att.</p>
+        </div>
+
+        <div class="scorekort">
+          <div class="scorekort-hovud">
+            <img src="assets/brand/gs-hatt-oransje.webp" alt="" width="700" height="436" />
+            <span>Julecup 2026</span>
+          </div>
+          <table>
+            <caption class="visuelt-skjult">Fakta om GingerSummer Julecup 2026</caption>
+            <tbody>
+              <tr><th scope="row">Dato</th><td>Laurdag 19. desember</td></tr>
+              <tr><th scope="row">Stad</th><td>Børdi Golf, Førde</td></tr>
+              <tr><th scope="row">Spelform</th><td>Scramble</td></tr>
+              <tr><th scope="row">Lag</th><td>15 lag, 2 spelarar per lag</td></tr>
+              <tr><th scope="row">Handicap</th><td>Utan</td></tr>
+              <tr><th scope="row">Oppsett</th><td>Gruppespel og sluttspel</td></tr>
+              <tr><th scope="row">Påmelding</th><td>700 kr per lag</td></tr>
+            </tbody>
+          </table>
+          <div class="scorekort-signatur" aria-hidden="true">
+            <span>Markør</span>
+            <span>Spelar</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══ SPONSORAR ═══ -->
-    <section class="section" id="sponsorar">
+    <!-- ═══ Format ═══ -->
+    <section class="seksjon seksjon--furu" id="format" aria-labelledby="format-tittel">
       <div class="wrap">
-        <p class="eyebrow">Takk til</p>
-        <h2 class="section-title">Sponsorar</h2>
-        <div class="sponsors">
-          <div class="sponsor"><img src="logo_sunnfjordgolfklubb.png" alt="Sunnfjord Golfklubb" class="logo-sunnfjord" /></div>
-          <div class="sponsor"><img src="logo_onlinegolf.png" alt="Onlinegolf" class="logo-onlinegolf" /></div>
-          <div class="sponsor"><img src="logo_marcel.png" alt="Marcel" class="logo-marcel" /></div>
+        <h2 class="seksjon-tittel" id="format-tittel">Slik spelar vi</h2>
+
+        <div class="format">
+          <article class="fase">
+            <h3>Gruppespel</h3>
+            <div class="grupper" aria-hidden="true">
+              <div class="gruppe"><b>A</b><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="gruppe"><b>B</b><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="gruppe"><b>C</b><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <dl class="reglar">
+              <div><dt>Grupper</dt><dd>Tre grupper med fem lag i kvar.</dd></div>
+              <div><dt>Kampane</dt><dd>Scramble matchplay over tre hol.</dd></div>
+              <div><dt>Poeng</dt><dd>3 for siger, 1 for uavgjort og 0 for tap.</dd></div>
+              <div><dt>Vidare</dt><dd>Dei to beste frå kvar gruppe og dei to beste treararane.</dd></div>
+            </dl>
+          </article>
+
+          <article class="fase">
+            <h3>Sluttspel</h3>
+            <div class="brakett" aria-hidden="true">
+              <div class="runde">
+                <span class="runde-namn">Kvartfinale</span>
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div class="runde">
+                <span class="runde-namn">Semifinale</span>
+                <i></i><i></i>
+              </div>
+              <div class="runde runde--siste">
+                <span class="runde-namn">Finale</span>
+                <i class="finale"></i>
+                <span class="runde-namn runde-namn--bronse">Bronsefinale</span>
+                <i class="bronse"></i>
+              </div>
+            </div>
+            <dl class="reglar">
+              <div><dt>Kvartfinale og semifinale</dt><dd>Best av tre hol.</dd></div>
+              <div><dt>Bronsefinale</dt><dd>Best av tre hol.</dd></div>
+              <div><dt>Finale</dt><dd>Best av fem hol.</dd></div>
+            </dl>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ═══ GALLERI ═══ -->
-    <section class="section section-dark" id="galleri">
-      <div class="wrap">
-        <p class="eyebrow eyebrow-light">Minner</p>
-        <h2 class="section-title section-title-light">Frå årets turnering</h2>
-        <div class="photo-grid">
-          <div class="photo-cell"><img src="bilder/foto85.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto65.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto43.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto18.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto62.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto3.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto70.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto7.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto19.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto9.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto94.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto40.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto88.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto69.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto98.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto52.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto67.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto35.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto91.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto33.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto97.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto56.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto96.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto4.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto22.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto61.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto23.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto47.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto92.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto5.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto25.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto82.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto55.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto60.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto86.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto75.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto17.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto45.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto48.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto93.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto39.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto73.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto50.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto8.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto32.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto36.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto100.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto26.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto6.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto28.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto95.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto53.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto24.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto84.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto78.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto20.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto64.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto59.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto90.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto42.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto87.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto68.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto30.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto81.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto38.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto12.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto44.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto10.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto99.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto49.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto46.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto34.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto102.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto51.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto27.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto101.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto89.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto2.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto58.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto13.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto37.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto15.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto11.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto79.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto1.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto31.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto57.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto76.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto63.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto71.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto74.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto54.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto72.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto80.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto77.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto29.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto14.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto83.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto66.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto21.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto41.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
-          <div class="photo-cell"><img src="bilder/foto16.jpg" alt="GingerSummer turnering" loading="lazy" /></div>
+    <!-- ═══ Påmelding ═══ -->
+    <section class="seksjon" id="pamelding" aria-labelledby="pamelding-tittel" data-pamelding>
+      <div class="wrap pamelding">
+        <div class="pamelding-tekst">
+          <h2 class="seksjon-tittel" id="pamelding-tittel">Påmelding</h2>
+          <p class="ingress">700 kr per lag. Det er 15 plassar, og dei går til dei som melder seg på fyrst.</p>
+
+          <div class="plassar" data-plassar>
+            <div class="plassar-prikkar" aria-hidden="true"></div>
+            <p class="plassar-tekst" data-plassar-tal></p>
+          </div>
         </div>
+
+        <div class="pamelding-boks">
+          <!-- Låst før opning -->
+          <div class="last" data-tilstand="last">
+            <img src="assets/brand/maskot.webp" alt="" width="530" height="900" class="last-maskot" />
+            <div>
+              <h3>Skjemaet opnar søndag 6. desember kl. 15.00</h3>
+              <p>Kom tilbake då. Nedteljinga øvst på sida viser kor lenge det er att.</p>
+            </div>
+          </div>
+
+          <!-- Skjema -->
+          <form class="skjema" data-tilstand="open" novalidate hidden>
+            <p class="skjema-fullt" data-fullt-melding hidden>Alle plassane er tekne. Meld dykk på likevel, så kjem de på venteliste og får plass om nokon trekkjer seg.</p>
+            <div class="felt">
+              <label for="lagnamn">Lagnamn</label>
+              <input id="lagnamn" name="lagnamn" type="text" required maxlength="40" autocomplete="off" />
+            </div>
+            <div class="felt-rad">
+              <div class="felt">
+                <label for="spelar1">Spelar 1</label>
+                <input id="spelar1" name="spelar1" type="text" required maxlength="60" autocomplete="name" />
+              </div>
+              <div class="felt">
+                <label for="spelar2">Spelar 2</label>
+                <input id="spelar2" name="spelar2" type="text" required maxlength="60" autocomplete="off" />
+              </div>
+            </div>
+            <div class="felt-rad">
+              <div class="felt">
+                <label for="telefon">Mobilnummer</label>
+                <input id="telefon" name="telefon" type="tel" required inputmode="tel" autocomplete="tel" maxlength="20" />
+              </div>
+              <div class="felt">
+                <label for="epost">E-post</label>
+                <input id="epost" name="epost" type="email" required autocomplete="email" maxlength="100" />
+              </div>
+            </div>
+            <div class="felt">
+              <label for="melding">Melding til arrangøren <span class="valfritt">(valfritt)</span></label>
+              <textarea id="melding" name="melding" rows="3" maxlength="500"></textarea>
+            </div>
+            <div class="felt felt--honning" aria-hidden="true">
+              <label for="nettside">La dette feltet stå tomt</label>
+              <input id="nettside" name="nettside" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="skjema-merknad">Lagnamn og spelarnamn blir viste på resultatsida. Mobil og e-post ser berre arrangøren.</p>
+            <p class="skjema-feil" role="alert" data-feil hidden></p>
+            <button class="knapp skjema-send" type="submit">Meld på laget</button>
+          </form>
+
+          <!-- Takk -->
+          <div class="takk-wrap" data-tilstand="takk" hidden tabindex="-1">
+            <div class="takk">
+              <img src="assets/brand/maskot-oransje.webp" alt="" width="530" height="900" class="takk-maskot" />
+              <div>
+                <h3 data-takk-tittel>Laget er påmeldt</h3>
+                <p data-takk-tekst></p>
+              </div>
+            </div>
+
+            <div class="betal" data-betal hidden>
+              <div class="betal-tekst">
+                <h4>Betal <span data-pris>700</span> kr med Vipps no</h4>
+                <ol class="betal-steg">
+                  <li>Trykk på knappen eller skann QR-koden med kameraet.</li>
+                  <li>Skriv inn <strong><span data-pris>700</span> kr</strong>.</li>
+                  <li>Skriv <strong data-betal-lagnamn>lagnamnet</strong> i meldingsfeltet, så veit vi kven som har betalt.</li>
+                </ol>
+                <a class="knapp knapp--vipps" data-vipps-lenke href="#" rel="noopener">Betal med Vipps</a>
+                <p class="betal-nummer">
+                  Eller vipps til <strong data-vipps-nummer></strong>
+                  <button type="button" class="kopier" data-kopier>Kopier nummer</button>
+                </p>
+              </div>
+              <figure class="betal-qr">
+                <div class="qr" data-qr role="img" aria-label="QR-kode for å betale med Vipps"></div>
+                <figcaption>Skann med mobilen</figcaption>
+              </figure>
+            </div>
+            <p class="betal-manglar" data-betal-manglar hidden>Arrangøren sender betalingsinformasjon til dykk.</p>
+
+            <a class="knapp knapp--strek takk-lenke" href="resultater/">Sjå alle påmelde lag</a>
+          </div>
+
+          <!-- Stengd -->
+          <div class="last" data-tilstand="stengt" hidden>
+            <img src="assets/brand/maskot.webp" alt="" width="530" height="900" class="last-maskot" />
+            <div>
+              <h3>Påmeldinga er stengd</h3>
+              <p>Følg med på Instagram for nyheiter.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Sponsorar ═══ -->
+    <section class="seksjon seksjon--krem2 sponsorar" aria-labelledby="sponsorar-tittel">
+      <div class="wrap">
+        <h2 class="seksjon-tittel" id="sponsorar-tittel">Sponsorar</h2>
+        <ul class="sponsor-liste">
+          <li><img src="assets/sponsors/bordi-brun.webp" alt="Børdi Golf" width="386" height="240" loading="lazy" class="sponsor-bordi" /></li>
+          <li><img src="assets/sponsors/marcel-brun.webp" alt="Marcel" width="584" height="142" loading="lazy" class="sponsor-marcel" /></li>
+          <li><img src="assets/sponsors/onlinegolf-brun.webp" alt="Onlinegolf" width="900" height="100" loading="lazy" class="sponsor-onlinegolf" /></li>
+        </ul>
       </div>
     </section>
 
   </main>
 
-  <!-- ═══ FOOTER ═══ -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <img src="logo_transparent.png" alt="GingerSummer" class="footer-logo" />
-      <p class="footer-tag">Ei sosial og super ultra mega profesjonell golfturnering.</p>
-      <a href="https://www.instagram.com/gingersummer.no/" target="_blank" class="footer-link">Instagram ↗</a>
+  <footer class="botn">
+    <div class="wrap">
+      <div class="botn-inner">
+        <div>
+          <img class="botn-merke" src="assets/brand/ordmerke-oransje.webp" alt="GingerSummer" width="900" height="294" loading="lazy" />
+          <p class="botn-tekst">Ei sosial og super ultra mega profesjonell golfturnering.</p>
+        </div>
+        <ul class="botn-lenker">
+          <li><a href="resultater/">Resultat</a></li>
+          <li><a href="sommar-2026/">Bilete frå Sommar 2026</a></li>
+          <li><a href="https://www.instagram.com/gingersummer.no/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <p class="botn-kopi">© 2026 GingerSummer</p>
     </div>
-    <p class="footer-copy">© 2026 GingerSummer. Alle rettar reserverte.</p>
   </footer>
-
-  <script src="script.js"></script>
-
 </body>
 </html>
