@@ -66,7 +66,7 @@ Når Vipps-nummeret er lagt inn under Innstillingar, får laget opp en «Betal m
 3. Skriv inn hvor mange hull hvert lag vant i kolonnene *Hol lag 1* og *Hol lag 2*. Resultatsiden regner ut poeng og tabeller selv: 3 for seier og 1 for uavgjort, deretter hulldifferanse og vunne hull.
 4. Fyll inn lagene i fanen *Sluttspel* når de er klare.
 
-Resultatsiden oppdaterer seg selv hvert 30. sekund.
+Resultatsiden oppdaterer seg selv hvert 4. sekund.
 
 ## Test og forhåndsvisning
 

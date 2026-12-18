@@ -61,7 +61,7 @@ function doGet(e) {
     svar.kampar = hentKampar_().map(utanRad_);
     svar.sluttspel = hentSluttspel_().map(utanRad_);
   }
-  cache.put(nokkel, JSON.stringify(svar), 10);
+  cache.put(nokkel, JSON.stringify(svar), 4);
   return json_(svar);
 }
 

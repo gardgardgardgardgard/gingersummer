@@ -11,7 +11,7 @@
   var rot = document.querySelector("[data-resultat]");
   var oppdatert = document.querySelector("[data-oppdatert]");
   var oppdatertTekst = document.querySelector("[data-oppdatert-tekst]");
-  var OPPDATER_MS = 30000;
+  var OPPDATER_MS = 4000;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

@@ -10,6 +10,7 @@
   var T = window.GSTurnering;
   var NOKKEL = "gs_admin_token";
   var TZ = "Europe/Oslo";
+  var LIVE_MS = 4000; // kor ofte vi hentar ferske tal i bakgrunnen
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -111,6 +112,7 @@
     return p.then(function (svar) {
       if (svar && svar.utlogga) {
         loggUtLokalt();
+        stoppLive();
         visLogin("Økta di gjekk ut. Logg inn på nytt.");
         throw new Error("utlogga");
       }
@@ -164,7 +166,7 @@
         try { localStorage.setItem(NOKKEL, token); } catch (e2) { /* ignorer */ }
         $("#passord").value = "";
         visApp();
-        return last();
+        return last().then(liveTikk);
       })
       .catch(function (err) { visLogin(err.message === "Failed to fetch" ? "Fekk ikkje kontakt med serveren." : err.message); })
       .then(function () { knapp.disabled = false; knapp.textContent = "Logg inn"; });
@@ -173,6 +175,7 @@
   $("[data-logg-ut]").addEventListener("click", function () {
     var t = token;
     loggUtLokalt();
+    stoppLive();
     if (!DEMO) api("logg_ut", { token: t }).catch(function () {});
     data = null;
     visLogin("Du er logga ut.");
@@ -188,6 +191,43 @@
   function last() {
     return api("data").then(function (svar) { data = svar; teikn(); }).catch(feil);
   }
+
+  /* ── Live-oppdatering i bakgrunnen ──
+     Hentar ferske tal med jamne mellomrom, slik at kampresultat og
+     tabellar dukkar opp med ein gong – utan at nokon treng å trykkje
+     «Oppdater». Hoppar over sjølve teikninga medan nokon skriv i eit
+     felt eller har eit redigeringspanel ope, så dei ikkje mistar det
+     dei held på med. */
+  var liveId = 0, liveKøyrer = false;
+
+  function skrivNo() {
+    var a = document.activeElement;
+    if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) return true;
+    return $$("details[open]", innhald).length > 0;
+  }
+
+  function liveTikk() {
+    clearTimeout(liveId);
+    liveId = setTimeout(function () {
+      if (document.hidden || liveKøyrer || !token || !data) { liveTikk(); return; }
+      liveKøyrer = true;
+      api("data")
+        .then(function (svar) {
+          if (skrivNo()) return; // prøv igjen neste tikk i staden for å forstyrre
+          if (JSON.stringify(svar) === JSON.stringify(data)) return;
+          data = svar;
+          teiknBehaldFokus();
+        })
+        .catch(function () { /* stille – prøver igjen neste tikk */ })
+        .then(function () { liveKøyrer = false; liveTikk(); });
+    }, LIVE_MS);
+  }
+
+  function stoppLive() { clearTimeout(liveId); liveId = 0; }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && token) liveTikk();
+  });
 
   $$("[data-fane]").forEach(function (b) {
     b.addEventListener("click", function () { byttFane(b.getAttribute("data-fane")); });
@@ -825,7 +865,7 @@
   if (DEMO) token = "demo";
   if (token) {
     visApp();
-    last().then(function () { if (!data) visLogin(); });
+    last().then(function () { if (!data) visLogin(); else liveTikk(); });
   } else {
     visLogin();
   }
