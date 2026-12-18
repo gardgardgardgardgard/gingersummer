@@ -16,11 +16,18 @@
       String(a.namn).localeCompare(String(b.namn), "nn");
   }
 
-  /** Reknar ut tabellen for éi gruppe. */
+  /** Reknar ut tabellen for éi gruppe.
+      Tek med alle lag som faktisk har ein kamp i gruppa, ikkje berre dei som
+      står i gruppeoppsettet – elles forsvinn heile tabellen viss gruppene og
+      kampoppsettet av ein eller annan grunn ikkje stemmer heilt overeins. */
   function tabell(gruppe, kampar) {
     var rad = {};
-    (gruppe.lag || []).forEach(function (namn) {
-      rad[namn] = { namn: namn, gruppe: gruppe.gruppe, k: 0, s: 0, u: 0, t: 0, hv: 0, ht: 0, p: 0 };
+    var leggTil = function (namn) {
+      if (namn && !rad[namn]) rad[namn] = { namn: namn, gruppe: gruppe.gruppe, k: 0, s: 0, u: 0, t: 0, hv: 0, ht: 0, p: 0 };
+    };
+    (gruppe.lag || []).forEach(leggTil);
+    kampar.forEach(function (k) {
+      if (String(k.gruppe).toUpperCase() === String(gruppe.gruppe).toUpperCase()) { leggTil(k.lag1); leggTil(k.lag2); }
     });
     kampar.forEach(function (k) {
       if (String(k.gruppe).toUpperCase() !== String(gruppe.gruppe).toUpperCase()) return;

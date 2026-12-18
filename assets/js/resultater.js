@@ -29,9 +29,11 @@
 
   function tabell(gruppe, kampar) {
     var rad = {};
-    gruppe.lag.forEach(function (namn) {
-      rad[namn] = { namn: namn, k: 0, s: 0, u: 0, t: 0, hv: 0, ht: 0, p: 0 };
-    });
+    var leggTil = function (namn) {
+      if (namn && !rad[namn]) rad[namn] = { namn: namn, k: 0, s: 0, u: 0, t: 0, hv: 0, ht: 0, p: 0 };
+    };
+    (gruppe.lag || []).forEach(leggTil);
+    kampar.forEach(function (k) { leggTil(k.lag1); leggTil(k.lag2); });
     kampar.forEach(function (k) {
       if (!spelt(k) || !rad[k.lag1] || !rad[k.lag2]) return;
       var a = rad[k.lag1], b = rad[k.lag2], h1 = tal(k.hol1), h2 = tal(k.hol2);

@@ -668,7 +668,11 @@
 
     if (b.hasAttribute("data-trekk")) {
       var finst = (data.grupper || []).length;
-      (finst ? bekreft("Trekke grupper på nytt?", "Dei noverande gruppene blir erstatta.", "Trekk på nytt") : Promise.resolve(true))
+      var harResTrekk = (data.kampar || []).some(T.spelt);
+      var spørjTrekk = harResTrekk
+        ? bekreft("Trekke grupper på nytt?", "Det er alt lagra kampresultat i gruppespelet. Nye grupper vil ikkje stemme med kampoppsettet, og tabellane blir tomme til du lagar kampoppsettet på nytt òg (det slettar resultata).", "Trekk likevel")
+        : finst ? bekreft("Trekke grupper på nytt?", "Dei noverande gruppene blir erstatta.", "Trekk på nytt") : Promise.resolve(true);
+      spørjTrekk
         .then(function (ok) {
           if (!ok) return;
           b.disabled = true;
@@ -683,11 +687,17 @@
       var dobbel = Object.create(null), har = false;
       utkast.grupper.forEach(function (g) { g.lag.forEach(function (n) { if (n) { if (dobbel[n]) har = true; dobbel[n] = 1; } }); });
       if (har) { toast("Eitt lag står i fleire grupper. Rett opp før du lagrar.", "feil"); return; }
-      b.disabled = true;
-      var grupper = utkast.grupper.map(function (g) { return { gruppe: g.gruppe, lag: g.lag.filter(Boolean) }; });
-      api("grupper_lagre", { grupper: grupper })
-        .then(function (svar) { data = svar; utkast.grupper = null; teikn(); toast("Gruppene er lagra"); })
-        .catch(feil).then(function () { b.disabled = false; });
+      var harResLagre = (data.kampar || []).some(T.spelt);
+      (harResLagre
+        ? bekreft("Lagre endra grupper?", "Det er alt lagra kampresultat i gruppespelet. Viss gruppene ikkje lenger stemmer med kampoppsettet, blir tabellane feil til du lagar kampoppsettet på nytt (det slettar resultata).", "Lagre likevel")
+        : Promise.resolve(true)
+      ).then(function (ok) {
+        if (!ok) return;
+        b.disabled = true;
+        var grupper = utkast.grupper.map(function (g) { return { gruppe: g.gruppe, lag: g.lag.filter(Boolean) }; });
+        return api("grupper_lagre", { grupper: grupper })
+          .then(function (svar) { data = svar; utkast.grupper = null; teikn(); toast("Gruppene er lagra"); });
+      }).catch(feil).then(function () { b.disabled = false; });
       return;
     }
 
