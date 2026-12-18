@@ -765,7 +765,10 @@
       var r = utkast.sluttspel[i];
       if (el.hasAttribute("data-sp-lag")) r["lag" + el.getAttribute("data-sp-lag")] = el.value;
       else r["hol" + el.getAttribute("data-sp-hol")] = el.value;
-      visUlagra();
+      // Så snart ein kamp er ferdig spelt (begge holtal fylt inn), lagrar vi med ein gong
+      // og sender vinnaren vidare – same prinsipp som gruppekampane.
+      if (el.hasAttribute("data-sp-hol") && T.spelt(r)) lagreSluttspelNo();
+      else visUlagra();
     }
   });
 
@@ -852,6 +855,25 @@
   function visUlagra() {
     var u = $("[data-sp-ulagra]");
     if (u) u.hidden = false;
+  }
+
+  // Lagrar sluttspelet med ein gong ein kamp er avgjort, og sender vinnar/tapar
+  // vidare til neste runde (semifinale/bronsefinale/finale) utan at nokon må
+  // hugse å trykkje «Send vinnarar vidare» midt i eit spent sluttspel.
+  var spLagrar = false, spVentarMeir = false;
+  function lagreSluttspelNo() {
+    utkast.sluttspel = T.fyllVidare(utkast.sluttspel);
+    teiknBehaldFokus();
+    if (spLagrar) { spVentarMeir = true; return; }
+    spLagrar = true;
+    api("sluttspel_lagre", { rader: utkast.sluttspel })
+      .then(function (svar) { data = svar; })
+      .catch(feil)
+      .then(function () {
+        spLagrar = false;
+        if (spVentarMeir) { spVentarMeir = false; lagreSluttspelNo(); }
+        else { utkast.sluttspel = null; teiknBehaldFokus(); toast("Lagra"); }
+      });
   }
 
   function kopier(tekst) {
