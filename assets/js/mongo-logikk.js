@@ -1,5 +1,5 @@
-/* Juleturneringen – oppsett og regneregler (ingen DOM her).
-   Lagnavn og spillere endres i LAG under. */
+/* Juleturneringen – oppsett og reknereglar (ingen DOM her).
+   Lagnamn og spelarar blir endra i LAG under. */
 (function (global) {
   "use strict";
 
@@ -13,7 +13,7 @@
   ];
   var HOL = 3;        // hol per kamp i gruppespelet
   var BONUS = 2;      // poeng for longest drive og for closest to pin
-  var VIDARE = 4;     // så mange går til semifinale
+  var VIDARE = 4;     // så mange går til semifinalen
 
   // Spelar 1–12: laget sitt nummer følgjer av rekkjefølgja over
   var SPELARAR = [];
@@ -23,9 +23,9 @@
     l.spelarar.forEach(function (n) { SPELARAR.push({ id: SPELARAR.length + 1, namn: n, lag: l.nr }); });
   });
 
-  // Alle mot alle: fem runder, tre simulatorer, alle lag spiller i hver runde.
-  // Rekkefølgen gir færrest mulige bytter av simulator: 12 totalt, og ingen lag
-  // bytter mer enn tre ganger. Kolonnene er simulator 1, 2 og 3.
+  // Alle mot alle: fem rundar, tre simulatorar, alle lag spelar i kvar runde.
+  // Rekkjefølgja gir færrast moglege byte av simulator: 12 totalt, og ingen lag
+  // byter meir enn tre gonger. Kolonnene er simulator 1, 2 og 3.
   var OPPSETT = [
     [[1, 2], [3, 4], [5, 6]],
     [[1, 3], [4, 6], [2, 5]],
@@ -65,6 +65,7 @@
     var avgjort = !!data[type + "x"];
     return {
       liste: liste, delt: delt, avgjort: avgjort,
+      leiar: liste.length && !delt ? liste[0].spelar : null,
       vinnar: avgjort && liste.length && !delt ? liste[0].spelar : null
     };
   }
@@ -89,8 +90,9 @@
         l.p += poeng(x[1], x[2]);
       });
     });
+    // Den som leier gir laget bonusen med ein gong; han flyttar seg om nokon slår målinga
     ["ld", "ctp"].forEach(function (t) {
-      var v = konkurranse(data, t).vinnar;
+      var v = konkurranse(data, t).leiar;
       if (v) { rad[v.lag].bonus += BONUS; rad[v.lag].p += BONUS; }
     });
 

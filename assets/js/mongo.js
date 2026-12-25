@@ -1,6 +1,6 @@
-/* Juleturneringen – live tabell, finaler og konferansier.
-   På localhost lagres alt i nettleseren, så man trygt kan prøve seg fram.
-   Legg til ?live lokalt for å bruke den ekte lagringen. */
+/* Juleturneringen – live tabell, finalar og konferansier.
+   På localhost blir alt lagra i nettlesaren, så ein trygt kan prøve seg fram.
+   Legg til ?live lokalt for å bruke den ekte lagringa. */
 (function () {
   "use strict";
 
@@ -24,7 +24,7 @@
   function lesJson(n) { try { return JSON.parse(les(n)); } catch (e) { return null; } }
   function namn(nr) { var l = M.lag(nr); return l ? l.namn : ""; }
   function medlemer(nr) { var l = M.lag(nr); return l ? l.medlemer : ""; }
-  // Lagnavn med medlemmene rett under
+  // Lagnamn med medlemene rett under
   function lagHtml(nr) { return '<span class="lagnavn">' + esc(namn(nr)) + '</span><span class="folk">' + esc(medlemer(nr)) + "</span>"; }
   function meter(v) { return String(v).replace(".", ",") + " m"; }
   function pluss(n) { return n > 0 ? "+" + n : n < 0 ? "−" + -n : "0"; }
@@ -40,7 +40,7 @@
     return fetch(ENDPOINT + "?type=mongo", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (svar) {
-        if (!svar.mongo) throw new Error("Lagringen er ikke koblet til ennå.");
+        if (!svar.mongo) throw new Error("Lagringa er ikkje kopla til enno.");
         return svar.mongo;
       });
   }
@@ -59,10 +59,10 @@
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(Object.assign({ token: token }, body))
     }).then(function (r) { return r.json(); })
-      .catch(function () { throw new Error("Fikk ikke kontakt med serveren."); })
+      .catch(function () { throw new Error("Fekk ikkje kontakt med tenaren."); })
       .then(function (svar) {
         if (svar.utlogga) { token = ""; skriv(TOKEN, null); visLogin(svar.feil); }
-        if (!svar.ok) throw new Error(svar.feil || "Noe gikk galt.");
+        if (!svar.ok) throw new Error(svar.feil || "Noko gjekk gale.");
         return svar;
       });
   }
@@ -74,19 +74,19 @@
     if (!ventar) feila = "";
     ventar++;
     versjon++;
-    melding("Lagrer …");
+    melding("Lagrar …");
     ko = ko.then(function () { return send(body); }).then(function (svar) {
       ventar--;
       versjon++;
       if (!ventar) {
         bruk(svar.mongo);
-        melding(feila || "Lagret", !!feila);
+        melding(feila || "Lagra", !!feila);
       }
       return true;
     }, function (e) {
       ventar--;
       versjon++;
-      feila = "Ikke lagret: " + e.message;
+      feila = "Ikkje lagra: " + e.message;
       melding(feila, true);
       if (!ventar) oppdater();
       return false;
@@ -101,7 +101,7 @@
       feilmelding = "";
       bruk(d);
     }, function (e) {
-      feilmelding = /koblet til/.test(e.message) ? e.message : "Mistet kontakten. Prøver igjen …";
+      feilmelding = /kopla til/.test(e.message) ? e.message : "Mista kontakten. Prøver igjen …";
       teiknStatus();
     });
   }
@@ -123,7 +123,7 @@
 
   /* ═════════════ Offentleg side ═════════════ */
 
-  // Linjen under tittelen vises bare når noe er galt
+  // Linja under tittelen er synleg berre når noko er gale
   function teiknStatus() {
     var el = $("[data-status]");
     if (el.textContent !== feilmelding) el.textContent = feilmelding;
@@ -141,7 +141,7 @@
     fin.hidden = !klar;
     if (klar && scene.firstElementChild !== fin) scene.insertBefore(fin, tab);
     if (!klar && scene.firstElementChild !== tab) scene.insertBefore(tab, fin);
-    $("[data-tabell-tittel]").textContent = klar ? "Tabellen etter gruppespillet" : "Tabell";
+    $("[data-tabell-tittel]").textContent = klar ? "Tabellen etter gruppespelet" : "Tabell";
   }
 
   function teiknTabell() {
@@ -149,12 +149,12 @@
     var v = function (x) { return s ? x : "–"; };
     var h = '<table class="m-tabell"><thead><tr>' +
       '<th scope="col" class="plass"><span class="visuelt-skjult">Plass</span></th><th scope="col" class="lag">Lag</th>' +
-      '<th scope="col"><abbr title="Kamper">K</abbr></th>' +
-      '<th scope="col" class="brei"><abbr title="Seire">S</abbr></th>' +
+      '<th scope="col"><abbr title="Kampar">K</abbr></th>' +
+      '<th scope="col" class="brei"><abbr title="Sigrar">S</abbr></th>' +
       '<th scope="col" class="brei"><abbr title="Uavgjort">U</abbr></th>' +
       '<th scope="col" class="brei"><abbr title="Tap">T</abbr></th>' +
-      '<th scope="col"><abbr title="Hulldifferanse">+/−</abbr></th>' +
-      '<th scope="col" class="brei"><abbr title="Bonuspoeng fra longest drive og closest to pin">Bonus</abbr></th>' +
+      '<th scope="col"><abbr title="Holdifferanse">+/−</abbr></th>' +
+      '<th scope="col" class="brei"><abbr title="Bonuspoeng frå longest drive og closest to pin">Bonus</abbr></th>' +
       '<th scope="col" class="poeng">Poeng</th></tr></thead><tbody>';
     rader.forEach(function (r, i) {
       h += '<tr class="' + (i < M.VIDARE ? "vidare" : "ute") + (i === M.VIDARE ? " grense" : "") +
@@ -169,8 +169,8 @@
 
     var m = "";
     if (s && s.finalar) m = "";
-    else if (s && s.like.length) m = "Det står helt likt mellom " + s.like[0].map(namn).join(" og ") + ". Omspill avgjør plasseringen.";
-    else if (s && s.alleSpelte) m = "Semifinalene er klare når longest drive og closest to pin er avgjort.";
+    else if (s && s.like.length) m = "Det står heilt likt mellom " + s.like[0].map(namn).join(" og ") + ". Omspel avgjer plasseringa.";
+    else if (s && s.alleSpelte) m = "Semifinalane er klare når longest drive og closest to pin er avgjorde.";
     $("[data-tabell-merknad]").textContent = m;
   }
 
@@ -178,7 +178,7 @@
     function rad(nr, i, vent) {
       var vinn = k.vinnar && k.vinnar === nr;
       return '<li class="' + (vinn ? "vinn" : k.vinnar ? "tap" : nr ? "" : "vent") + '"><div>' + (nr ? lagHtml(nr) : esc(vent)) + "</div>" +
-        "<b>" + (k.res ? k.res[i] : "") + (vinn ? '<span class="visuelt-skjult"> vinner</span>' : "") + "</b></li>";
+        "<b>" + (k.res ? k.res[i] : "") + (vinn ? '<span class="visuelt-skjult"> vinnar</span>' : "") + "</b></li>";
     }
     return '<article class="m-fk ' + klasse + '"><h3>' + k.namn + "</h3><ul>" + rad(k.lag1, 0, ventA) + rad(k.lag2, 1, ventB) + "</ul></article>";
   }
@@ -186,10 +186,10 @@
   function teiknFinalar() {
     if (!s || !s.finalar) { $("[data-finalar]").innerHTML = ""; return; }
     var h = "";
-    if (s.f.vinnar) h += '<div class="m-vinnar"><p>Vinnere</p><strong>' + esc(medlemer(s.f.vinnar)) + "</strong><p>" + esc(namn(s.f.vinnar)) + "</p></div>";
+    if (s.f.vinnar) h += '<div class="m-vinnar"><p>Vinnarar</p><strong>' + esc(medlemer(s.f.vinnar)) + "</strong><p>" + esc(namn(s.f.vinnar)) + "</p></div>";
     h += '<div class="m-tre"><div class="m-semi">' + finaleKort(s.sf1, "", "", "sf") + finaleKort(s.sf2, "", "", "sf") + "</div>" +
-      '<div class="m-siste">' + finaleKort(s.f, "Vinner semifinale 1", "Vinner semifinale 2", "finale") +
-      finaleKort(s.bf, "Taper semifinale 1", "Taper semifinale 2", "bronse") + "</div></div>";
+      '<div class="m-siste">' + finaleKort(s.f, "Vinnar semifinale 1", "Vinnar semifinale 2", "finale") +
+      finaleKort(s.bf, "Tapar semifinale 1", "Tapar semifinale 2", "bronse") + "</div></div>";
     $("[data-finalar]").innerHTML = h;
   }
 
@@ -198,25 +198,23 @@
     { type: "ctp", namn: "Closest to pin", maks: 200 }
   ];
 
-  // To bokser under tabellen: hvem som leder, og med hvor mye
+  // To boksar under tabellen: kven som leier, og med kor mykje
   function teiknKonkurransar() {
     $("[data-konkurransar]").innerHTML = KONK.map(function (k) {
       var r = s ? s[k.type] : { liste: [] }, topp = r.liste[0];
       var h = '<article class="m-konk-kort' + (r.vinnar ? " avgjort" : "") + '"><h3>' + k.namn + "</h3>";
-      if (!topp) return h + '<p class="tom">Ingen ennå</p></article>';
+      if (!topp) return h + '<p class="tom">Ingen enno</p></article>';
       var forst = r.liste.filter(function (x) { return x.verdi === topp.verdi; });
       return h + "<strong>" + forst.map(function (x) { return esc(x.spelar.namn); }).join(" og ") + "</strong><b>" + meter(topp.verdi) + "</b>" +
-        "<p>" + (r.vinnar ? "+2 poeng til " + esc(namn(r.vinnar.lag)) : r.delt ? "Delt ledelse" : esc(namn(topp.spelar.lag))) + "</p></article>";
+        "<p>" + (r.leiar ? "+" + M.BONUS + " til " + esc(namn(r.leiar.lag)) : "Delt leiing, ingen bonus enno") + "</p></article>";
     }).join("");
   }
 
   function teiknKampar() {
     var res = function (k) { return data ? M.resultat(data, k.id, k.lag1, k.lag2) : null; };
-    var neste = s ? M.KAMPAR.filter(function (k) { return !res(k); })[0] : null; // første runde som ikke er ferdig
     var h = "";
     for (var runde = 1; runde <= M.LAG.length - 1; runde++) {
-      var no = neste && neste.runde === runde;
-      h += '<article class="m-runde' + (no ? " no" : "") + '"><h3>Runde ' + runde + (no ? " <span>Spilles nå</span>" : "") + "</h3><ul>";
+      h += '<article class="m-runde"><h3>Runde ' + runde + "</h3><ul>";
       M.KAMPAR.filter(function (k) { return k.runde === runde; }).forEach(function (k) {
         var r = res(k);
         var side = function (nr, i) { return "<span" + (r && r[i] > r[1 - i] ? ' class="vinn"' : "") + ">" + esc(namn(nr)) + "</span>"; };
@@ -227,7 +225,7 @@
     $("[data-kampar]").innerHTML = h;
   }
 
-  /* Rolig snø bak tabellen. Står stille når siden er skjult eller snøen er rullet ut av syne. */
+  /* Rolig snø bak tabellen. Står stille når sida er skjult eller snøen er rulla ut av syne. */
   function sno() {
     var c = $("[data-sno]"), g = c.getContext("2d");
     if (!g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -288,29 +286,29 @@
   }
 
   function byggPanel() {
-    var h = '<nav class="k-faner" aria-label="Hva vil du føre?">' +
-      '<button type="button" data-fane="kampar" aria-pressed="true">Kamper</button>' +
+    var h = '<nav class="k-faner" aria-label="Kva vil du føre?">' +
+      '<button type="button" data-fane="kampar" aria-pressed="true">Kampar</button>' +
       '<button type="button" data-fane="ld" aria-pressed="false">Longest drive</button>' +
       '<button type="button" data-fane="ctp" aria-pressed="false">Closest to pin</button>' +
-      '<button type="button" data-fane="finalar" aria-pressed="false">Finaler</button></nav>';
+      '<button type="button" data-fane="finalar" aria-pressed="false">Finalar</button></nav>';
 
-    h += '<div data-side="kampar"><p class="k-hjelp">Trykk hvor mange hull hvert lag vant. Kampen lagres når begge lagene har et tall. Delte hull teller ikke for noen.</p>';
+    h += '<div data-side="kampar"><p class="k-hjelp">Trykk kor mange hol kvart lag vann. Kampen blir lagra når begge laga har eit tal. Delte hol tel ikkje for nokon.</p>';
     M.KAMPAR.forEach(function (k, i) {
       if (i % 3 === 0) h += "<h3>Runde " + k.runde + "</h3>";
       h += '<div class="k-kamp" data-kamp="' + k.id + '"><p class="k-sim">Simulator ' + k.sim + "</p>";
       [k.lag1, k.lag2].forEach(function (nr, side) {
-        h += '<div class="k-lag" role="group" aria-label="Vunne hull, ' + esc(namn(nr)) + '"><span>' + lagHtml(nr) + '</span><span class="k-val">';
+        h += '<div class="k-lag" role="group" aria-label="Vunne hol, ' + esc(namn(nr)) + '"><span>' + lagHtml(nr) + '</span><span class="k-val">';
         for (var n = 0; n <= M.HOL; n++) h += '<button type="button" data-side-nr="' + side + '" data-hol="' + n + '" aria-pressed="false">' + n + "</button>";
         h += "</span></div>";
       });
-      h += '<button class="k-tekst" type="button" data-tom="' + k.id + '" hidden>Fjern resultat</button></div>';
+      h += '<button class="k-tekst" type="button" data-tom="' + k.id + '" hidden>Fjern resultatet</button></div>';
     });
     h += "</div>";
 
     KONK.forEach(function (k) {
       h += '<div data-side="' + k.type + '" hidden><p class="k-hjelp">' +
-        (k.type === "ld" ? "Skriv lengden i meter for hver spiller. Lengst vinner." : "Skriv avstanden til hullet i meter for hver spiller. Kortest vinner.") +
-        ' La feltet stå tomt hvis spilleren ikke har slått.</p><div class="k-spelarar">';
+        (k.type === "ld" ? "Skriv lengda i meter for kvar spelar. Den som leier, gir laget 2 poeng." : "Skriv avstanden til holet i meter for kvar spelar. Den som er nærast, gir laget 2 poeng.") +
+        ' Lat feltet stå tomt om spelaren ikkje har slått.</p><div class="k-spelarar">';
       M.SPELARAR.forEach(function (p) {
         h += "<label><span>" + esc(p.namn) + '</span><span class="k-mal"><input inputmode="decimal" autocomplete="off" data-mal="' + k.type + p.id + '" data-maks="' + k.maks + '" /> m</span></label>';
       });
@@ -323,9 +321,9 @@
         '<label><span data-n="0"></span><input inputmode="numeric" autocomplete="off" name="a" /></label>' +
         '<label><span data-n="1"></span><input inputmode="numeric" autocomplete="off" name="b" /></label>' +
         '<div class="k-rad"><button class="knapp" type="submit">Lagre</button>' +
-        '<button class="k-tekst" type="button" data-tom="' + id + '" hidden>Fjern resultat</button></div></form>';
+        '<button class="k-tekst" type="button" data-tom="' + id + '" hidden>Fjern resultatet</button></div></form>';
     });
-    h += '</div><div class="k-fare"><button class="k-tekst" type="button" data-nullstill>Slett alle resultater</button></div>';
+    h += '</div><div class="k-fare"><button class="k-tekst" type="button" data-nullstill>Slett alle resultata</button></div>';
     panel.innerHTML = h;
   }
 
@@ -357,25 +355,25 @@
       });
       var l = r.liste[0];
       $('[data-konk-status="' + k.type + '"]', panel).textContent =
-        r.vinnar ? r.vinnar.namn + " vant og gir laget 2 poeng." :
-        r.avgjort ? "Avsluttet uten vinner." :
-        r.delt ? "Delt ledelse på " + meter(l.verdi) + ". Avgjør hvem som vant før du avslutter." :
-        l ? l.spelar.namn + " leder med " + meter(l.verdi) + "." : "Ingen målinger ennå.";
+        r.vinnar ? r.vinnar.namn + " vann og gir laget 2 poeng." :
+        r.avgjort ? "Avslutta utan vinnar." :
+        r.delt ? "Delt leiing på " + meter(l.verdi) + ". Avgjer kven som vann før du avsluttar." :
+        l ? l.spelar.namn + " leier med " + meter(l.verdi) + " og gir laget 2 poeng." : "Ingen målingar enno.";
       var b = $('[data-avgjer="' + k.type + '"]', panel);
-      b.textContent = r.avgjort ? "Åpne igjen" : r.liste.length ? "Avslutt og gi 2 poeng" : "Avslutt uten vinner";
+      b.textContent = r.avgjort ? "Opne igjen" : r.liste.length ? "Avslutt konkurransen" : "Avslutt utan vinnar";
       b.classList.toggle("knapp--strek", r.avgjort || !r.liste.length);
       b.disabled = r.delt && !r.avgjort;
     });
 
     var att = M.KAMPAR.length - s.spelte, mangel = [];
-    if (att) mangel.push(att + (att === 1 ? " gruppekamp" : " gruppekamper"));
+    if (att) mangel.push(att + (att === 1 ? " gruppekamp" : " gruppekampar"));
     if (!s.ld.avgjort) mangel.push("longest drive");
     if (!s.ctp.avgjort) mangel.push("closest to pin");
     $("[data-finale-hjelp]", panel).textContent = s.finalar ?
-      "Skriv hvor mange hull hvert lag vant. Det må være en vinner." :
-      s.like.length ? "Lag står helt likt. Spill om plassen og trykk på vinneren." :
-      "Finalene åpner når dette er ferdig: " + mangel.join(", ") + ".";
-    $("[data-omspel]", panel).innerHTML = s.like.length ? '<div class="k-omspel"><h3>Hvem vant omspillet?</h3>' + s.like[0].map(function (nr) {
+      "Skriv kor mange hol kvart lag vann. Det må vere ein vinnar." :
+      s.like.length ? "Lag står heilt likt. Spel om plassen og trykk på vinnaren." :
+      "Finalane opnar når dette er ferdig: " + mangel.join(", ") + ".";
+    $("[data-omspel]", panel).innerHTML = s.like.length ? '<div class="k-omspel"><h3>Kven vann omspelet?</h3>' + s.like[0].map(function (nr) {
       return '<button class="knapp" type="button" data-omspel-lag="' + nr + '" data-verdi="' + s.like[0].length + '">' + esc(namn(nr)) + "</button>";
     }).join("") + "</div>" : "";
 
@@ -407,7 +405,7 @@
     var v = lesTal(el.value), maks = +el.dataset.maks;
     var ugyldig = v !== "" && (isNaN(v) || v > maks || (/^ld/.test(id) && v <= 0));
     el.setAttribute("aria-invalid", String(ugyldig));
-    if (ugyldig) { melding("Skriv et tall i meter, maks " + maks + ".", true); return; }
+    if (ugyldig) { melding("Skriv eit tal i meter, maks " + maks + ".", true); return; }
     delete el.dataset.endra;
     lagre({ handling: "mongo_lagre", nokkel: id, v1: v }).then(function (ok) {
       if (!ok) { el.dataset.endra = "1"; el.value = String(v).replace(".", ","); el.setAttribute("aria-invalid", "true"); }
@@ -419,8 +417,8 @@
     var f = e.target, id = f.dataset.finale, k = s[id];
     var a = lesTal(f.a.value), b = lesTal(f.b.value);
     var ok = function (x) { return x !== "" && x === Math.floor(x) && x <= 18; };
-    if (!ok(a) || !ok(b)) { melding("Skriv vunne hull for begge lagene (0–18).", true); return; }
-    if (a === b) { melding("Finalekamper må ha en vinner.", true); return; }
+    if (!ok(a) || !ok(b)) { melding("Skriv vunne hol for begge laga (0–18).", true); return; }
+    if (a === b) { melding("Finalekampar må ha ein vinnar.", true); return; }
     lagre({ handling: "mongo_lagre", nokkel: id, v1: a, v2: b, lag1: k.lag1, lag2: k.lag2 }).then(function (lagra) {
       if (lagra) { delete f.a.dataset.endra; delete f.b.dataset.endra; }
     });
@@ -460,12 +458,12 @@
     } else if ("nullstill" in d) {
       if (Date.now() - nullstillKlar > 5000) {
         nullstillKlar = Date.now();
-        b.textContent = "Trykk en gang til for å slette alt";
-        setTimeout(function () { b.textContent = "Slett alle resultater"; }, 5000);
+        b.textContent = "Trykk ein gong til for å slette alt";
+        setTimeout(function () { b.textContent = "Slett alle resultata"; }, 5000);
         return;
       }
       nullstillKlar = 0;
-      b.textContent = "Slett alle resultater";
+      b.textContent = "Slett alle resultata";
       utkast = {};
       $$("input", panel).forEach(function (x) { delete x.dataset.endra; });
       lagre({ handling: "mongo_nullstill" });
