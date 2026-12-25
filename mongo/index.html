@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Turnering</title>
+  <meta name="description" content="Tabell, kamper og finaler." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#8c0f1f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238c0f1f'/%3E%3Cpath d='M16 5l7 9h-4l6 8H7l6-8H9z' fill='%23fff'/%3E%3Crect x='14.5' y='22' width='3' height='5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../assets/css/mongo.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/mongo-logikk.js" defer></script>
+  <script src="../assets/js/mongo.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <div class="m-topp">
+      <canvas class="m-sno" data-sno aria-hidden="true"></canvas>
+      <header class="wrap m-hovud">
+        <h1 class="visuelt-skjult">Turnering</h1>
+        <p role="status" data-status></p>
+      </header>
+
+      <!-- Rekkefølgen på disse to byttes når gruppespillet er ferdig -->
+      <div class="wrap m-scene" data-scene>
+        <section id="tabell" aria-labelledby="t-tabell">
+          <h2 id="t-tabell" data-tabell-tittel>Tabell</h2>
+          <div class="m-kort" data-tabell></div>
+          <p class="m-merknad" data-tabell-merknad></p>
+        </section>
+        <section id="finalar" aria-labelledby="t-finalar" hidden>
+          <h2 id="t-finalar">Veien til finalen</h2>
+          <div data-finalar></div>
+        </section>
+      </div>
+      <svg class="m-fonn" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 62C210 8 420 18 650 58s470 52 790-22v84H0z" fill="#fff" opacity=".35" />
+        <path d="M0 92C260 40 500 60 760 84s440 26 680-22v58H0z" fill="#f5f5f7" />
+      </svg>
+    </div>
+
+    <section class="wrap m-del" aria-labelledby="t-kampar">
+      <h2 id="t-kampar">Kamper</h2>
+      <div class="m-rundar" data-kampar></div>
+    </section>
+
+    <section class="wrap m-del m-konk" aria-label="Individuelle konkurranser" data-konkurransar></section>
+
+    <div class="wrap m-slutt">
+      <button class="knapp" type="button" data-opne>Konferansier</button>
+    </div>
+  </main>
+
+  <dialog class="k" data-dialog aria-labelledby="k-tittel">
+    <div class="k-hovud">
+      <h2 id="k-tittel">Konferansier</h2>
+      <p class="k-lagring" role="status" data-lagring></p>
+      <button class="k-lukk" type="button" data-lukk>Ferdig</button>
+    </div>
+    <div class="k-kropp">
+      <p class="k-lokal" data-lokal hidden>Lokal test: resultatene lagres bare i denne nettleseren.</p>
+      <form class="k-login" data-login hidden>
+        <label>Brukernavn <input name="brukar" autocomplete="username" autocapitalize="none" required /></label>
+        <label>Passord <input name="passord" type="password" autocomplete="current-password" required /></label>
+        <button class="knapp" type="submit">Logg inn</button>
+        <p class="k-feil" role="alert" data-login-feil></p>
+      </form>
+      <div data-panel hidden></div>
+    </div>
+  </dialog>
+
+  <noscript><p class="wrap">Slå på JavaScript for å se resultatene.</p></noscript>
+</body>
+</html>
