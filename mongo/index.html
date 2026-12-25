@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="nb">
+<html lang="nn">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Turnering</title>
-  <meta name="description" content="Tabell, kamper og finaler." />
+  <meta name="description" content="Tabell, kampar og finalar." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#8c0f1f" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238c0f1f'/%3E%3Cpath d='M16 5l7 9h-4l6 8H7l6-8H9z' fill='%23fff'/%3E%3Crect x='14.5' y='22' width='3' height='5' fill='%23fff'/%3E%3C/svg%3E" />
@@ -23,7 +23,7 @@
         <p role="status" data-status></p>
       </header>
 
-      <!-- Rekkefølgen på disse to byttes når gruppespillet er ferdig -->
+      <!-- Rekkjefølgja på desse to blir bytt når gruppespelet er ferdig -->
       <div class="wrap m-scene" data-scene>
         <section id="tabell" aria-labelledby="t-tabell">
           <h2 id="t-tabell" data-tabell-tittel>Tabell</h2>
@@ -32,7 +32,7 @@
           <p class="m-merknad" data-tabell-merknad></p>
         </section>
         <section id="finalar" aria-labelledby="t-finalar" hidden>
-          <h2 id="t-finalar">Veien til finalen</h2>
+          <h2 id="t-finalar">Vegen til finalen</h2>
           <div data-finalar></div>
         </section>
       </div>
@@ -43,7 +43,7 @@
     </div>
 
     <section class="wrap m-del" aria-labelledby="t-kampar">
-      <h2 id="t-kampar">Kamper</h2>
+      <h2 id="t-kampar">Kampar</h2>
       <div class="m-rundar" data-kampar></div>
     </section>
 
@@ -59,9 +59,9 @@
       <button class="k-lukk" type="button" data-lukk>Ferdig</button>
     </div>
     <div class="k-kropp">
-      <p class="k-lokal" data-lokal hidden>Lokal test: resultatene lagres bare i denne nettleseren.</p>
+      <p class="k-lokal" data-lokal hidden>Lokal test: resultata blir lagra berre i denne nettlesaren.</p>
       <form class="k-login" data-login hidden>
-        <label>Brukernavn <input name="brukar" autocomplete="username" autocapitalize="none" required /></label>
+        <label>Brukarnamn <input name="brukar" autocomplete="username" autocapitalize="none" required /></label>
         <label>Passord <input name="passord" type="password" autocomplete="current-password" required /></label>
         <button class="knapp" type="submit">Logg inn</button>
         <p class="k-feil" role="alert" data-login-feil></p>
@@ -70,6 +70,6 @@
     </div>
   </dialog>
 
-  <noscript><p class="wrap">Slå på JavaScript for å se resultatene.</p></noscript>
+  <noscript><p class="wrap">Slå på JavaScript for å sjå resultata.</p></noscript>
 </body>
 </html>
