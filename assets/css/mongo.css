@@ -120,18 +120,15 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
 .m-runde b { text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
 .m-runde .vinn { font-weight: 700; color: var(--gran); }
 
-/* ── Longest drive og closest to pin ── */
-.m-konk { display: grid; gap: 1rem; padding-top: 0; }
-@media (min-width: 720px) { .m-konk { grid-template-columns: 1fr 1fr; } }
-.m-konk-kort { background: #fff; border-radius: 20px; padding: 1.5rem clamp(1.1rem, 2.5vw, 1.75rem); }
-.m-konk-kort h2 { font-size: 1.5rem; }
-.m-konk-kort header p { margin: .2rem 0 .9rem; color: var(--dus); }
-.m-konk-kort .tom { padding-top: .9rem; border-top: 1px solid var(--strek); color: var(--dus); }
-.m-konk-kort li { display: flex; align-items: baseline; gap: .8rem; padding: .6rem 0; border-top: 1px solid var(--strek); }
-.m-konk-kort .nr { width: 1.2rem; color: var(--dus); }
-.m-konk-kort b { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
-.m-konk-kort .leiar, .m-konk-kort .leiar b { font-weight: 700; }
-.m-konk-kort .leiar { font-size: 1.25rem; }
+/* ── Longest drive og closest to pin: to bokser under tabellen ── */
+.m-konk { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .75rem; }
+.m-konk-kort { min-width: 0; padding: .9rem clamp(.9rem, 2.5vw, 1.75rem); border-radius: 20px; background: #fff; color: var(--tekst); box-shadow: 0 12px 34px rgba(60, 0, 10, .2); }
+.m-konk-kort h3 { font-size: .875rem; font-weight: 600; color: var(--dus); }
+.m-konk-kort strong { display: block; margin-top: .15rem; font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+.m-konk-kort b { font-size: 1.0625rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--raud); }
+.m-konk-kort.avgjort b { color: var(--gran); }
+.m-konk-kort p { font-size: .875rem; line-height: 1.3; color: var(--dus); }
+.m-konk-kort .tom { margin-top: .15rem; font-size: 1.0625rem; }
 
 .m-slutt { display: grid; justify-items: center; padding-block: 1.5rem calc(3.5rem + env(safe-area-inset-bottom)); }
 
