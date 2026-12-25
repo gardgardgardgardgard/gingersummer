@@ -1,0 +1,195 @@
+/* Juleturneringen – frittstående stilark, deler ingenting med resten av nettstedet */
+
+:root {
+  --raud: #a81226;
+  --raud-mork: #8c0f1f;
+  --gran: #1c6b45;
+  --tekst: #1d1d1f;
+  --dus: #6e6e73;
+  --flate: #f5f5f7;
+  --strek: #e3e3e8;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--flate); color: var(--tekst);
+  font: 400 1.0625rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #e0566a; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: 100%; max-width: 65rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-height: 1.1; letter-spacing: -.025em; }
+
+.knapp {
+  min-height: 3rem; padding: .6rem 1.6rem; border: 0; border-radius: 999px;
+  background: var(--raud); color: #fff; font-weight: 600; transition: background-color .2s;
+}
+.knapp:hover { background: var(--raud-mork); }
+.knapp:disabled { opacity: .45; cursor: not-allowed; }
+.knapp--strek { background: #e8e8ed; color: var(--tekst); }
+.knapp--strek:hover { background: #dcdce2; }
+
+/* Lagnavn med medlemmene under */
+.lagnavn, .folk { display: block; }
+.lagnavn { font-weight: 650; line-height: 1.2; }
+.folk { color: var(--dus); font-size: .9375rem; font-weight: 400; line-height: 1.3; }
+
+/* ── Topp ── */
+.m-topp {
+  position: relative; isolation: isolate; color: #fff;
+  background: radial-gradient(120% 60rem at 50% -12rem, #c9203a, var(--raud) 45%, var(--raud-mork));
+  padding-bottom: clamp(5rem, 11vw, 9rem);
+}
+.m-sno { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.m-fonn { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: clamp(3.5rem, 8vw, 7rem); }
+.m-hovud { padding-block: clamp(1.25rem, 5vh, 3rem) 0; text-align: center; }
+.m-hovud h1 { font-size: clamp(2.3rem, 1.4rem + 4.4vw, 4.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
+.m-hovud p { padding-bottom: 1rem; font-size: 1.1875rem; color: rgba(255, 255, 255, .88); }
+
+.m-hovud p:empty { display: none; }
+
+.m-scene > section + section { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.m-scene h2 { margin-bottom: 1.1rem; text-align: center; }
+#tabell:first-child h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#tabell { view-transition-name: tabell; }
+#finalar { view-transition-name: finalar; }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+
+/* ── Tabell ── */
+.m-kort { background: #fff; color: var(--tekst); border-radius: 24px; padding: .4rem clamp(.5rem, 2vw, 1.75rem); box-shadow: 0 18px 50px rgba(60, 0, 10, .22); }
+.m-tabell { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.m-tabell abbr { text-decoration: none; }
+.m-tabell th, .m-tabell td { text-align: center; padding: .4rem; }
+.m-tabell thead th { height: 2.75rem; white-space: nowrap; font-size: .8125rem; font-weight: 500; color: var(--dus); }
+.m-tabell .lag { padding-left: .9rem; text-align: left; }
+.m-tabell tbody td, .m-tabell tbody th { height: clamp(4.1rem, 9.4vh, 5.25rem); border-top: 1px solid var(--strek); font-weight: 400; }
+.m-tabell tbody .lagnavn { font-size: clamp(1.1875rem, 1rem + .8vw, 1.5rem); letter-spacing: -.02em; }
+.m-tabell tbody .plass { width: 2.75rem; padding-inline: 0; }
+.m-tabell .plass span:not(.visuelt-skjult) { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; font-weight: 650; }
+.m-tabell .vidare .plass span { background: var(--raud); color: #fff; }
+.m-tabell .ute .plass span { background: #ececf0; color: var(--dus); }
+.m-tabell tbody .poeng { width: 6rem; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 700; letter-spacing: -.03em; }
+.m-tabell .grense td, .m-tabell .grense th { border-top: 2px solid var(--raud); }
+.m-merknad { margin-top: 1rem; text-align: center; color: rgba(255, 255, 255, .88); }
+.m-merknad:empty { display: none; }
+
+/* ── Finaler ── */
+.m-vinnar { margin-bottom: 2rem; padding-block: .5rem 1rem; text-align: center; font-size: 1.25rem; }
+.m-vinnar strong { display: block; margin: .1rem 0 .9rem; font-size: clamp(2.6rem, 1.4rem + 6vw, 5.5rem); font-weight: 750; line-height: 1.05; letter-spacing: -.04em; }
+.m-tre, .m-semi, .m-siste { display: grid; gap: 1.5rem; }
+.m-fk h3 { margin-bottom: .5rem; font-size: 1.0625rem; font-weight: 600; color: rgba(255, 255, 255, .9); }
+.m-fk ul { background: #fff; color: var(--tekst); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 34px rgba(60, 0, 10, .2); }
+.m-fk li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.1rem; padding: .5rem 1.25rem; }
+.m-fk li + li { border-top: 1px solid var(--strek); }
+.m-fk b { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.m-fk .vent { color: var(--dus); }
+.m-fk .tap .lagnavn, .m-fk .tap b { color: var(--dus); font-weight: 450; }
+.m-fk .vinn b { color: var(--gran); }
+.m-fk.finale h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.m-fk.finale li { min-height: 5rem; }
+.m-fk.finale .lagnavn { font-size: 1.3rem; }
+@media (min-width: 800px) {
+  .m-tre { grid-template-columns: 1fr 1.15fr; column-gap: 4.5rem; align-items: center; }
+  .m-semi { position: relative; gap: 2.25rem; }
+  .m-semi::after {
+    content: ""; position: absolute; left: 100%; top: 27%; bottom: 23%; width: 2.25rem;
+    border: 2px solid rgba(255, 255, 255, .45); border-left: 0; border-radius: 0 12px 12px 0;
+  }
+}
+
+/* ── Kamper ── */
+.m-del { padding-block: clamp(1.75rem, 5vw, 3.25rem); }
+.m-rundar { display: grid; gap: .5rem; margin-top: 1rem; }
+@media (min-width: 860px) { .m-rundar { grid-template-columns: 1fr 1fr; } }
+.m-runde { background: #fff; border-radius: 16px; padding: .6rem .9rem .5rem; }
+.m-runde h3 { font-size: .875rem; font-weight: 600; line-height: 1.3; color: var(--dus); }
+.m-runde h3 span { margin-left: .35rem; color: var(--gran); }
+.m-runde.no { box-shadow: 0 0 0 2px var(--gran); }
+/* Én kamp per linje: lag, resultat, lag */
+.m-runde li { display: grid; grid-template-columns: 1fr 2.6rem 1fr; align-items: center; padding: .28rem 0; font-size: .9375rem; line-height: 1.25; }
+.m-runde li span:first-child { text-align: right; }
+.m-runde b { text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
+.m-runde .vinn { font-weight: 700; color: var(--gran); }
+
+/* ── Longest drive og closest to pin ── */
+.m-konk { display: grid; gap: 1rem; padding-top: 0; }
+@media (min-width: 720px) { .m-konk { grid-template-columns: 1fr 1fr; } }
+.m-konk-kort { background: #fff; border-radius: 20px; padding: 1.5rem clamp(1.1rem, 2.5vw, 1.75rem); }
+.m-konk-kort h2 { font-size: 1.5rem; }
+.m-konk-kort header p { margin: .2rem 0 .9rem; color: var(--dus); }
+.m-konk-kort .tom { padding-top: .9rem; border-top: 1px solid var(--strek); color: var(--dus); }
+.m-konk-kort li { display: flex; align-items: baseline; gap: .8rem; padding: .6rem 0; border-top: 1px solid var(--strek); }
+.m-konk-kort .nr { width: 1.2rem; color: var(--dus); }
+.m-konk-kort b { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
+.m-konk-kort .leiar, .m-konk-kort .leiar b { font-weight: 700; }
+.m-konk-kort .leiar { font-size: 1.25rem; }
+
+.m-slutt { display: grid; justify-items: center; padding-block: 1.5rem calc(3.5rem + env(safe-area-inset-bottom)); }
+
+/* ── Konferansier ── */
+.k {
+  width: min(44rem, calc(100% - 2rem)); height: min(56rem, calc(100dvh - 3rem)); max-width: none; max-height: none;
+  margin: auto; padding: 0; border: 0; border-radius: 24px; background: #fff; color: var(--tekst);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .35); overflow: hidden;
+}
+.k::backdrop { background: rgba(40, 0, 8, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html:has(.k[open]) { overflow: hidden; }
+.k[open] { display: flex; flex-direction: column; }
+.k-hovud { flex: none; display: flex; align-items: center; gap: 1rem; height: 4rem; padding-inline: 1.4rem; background: #fff; }
+.k-hovud h2 { font-size: 1.25rem; }
+.k-lagring { flex: 1; text-align: right; font-size: .9375rem; line-height: 1.2; color: var(--dus); }
+.k-lagring.feil { color: #b3261e; font-weight: 600; }
+.k-lukk { min-height: 2.75rem; padding: 0 .25rem; border: 0; background: none; color: var(--raud); font-weight: 600; }
+.k-kropp { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.4rem 2.5rem; }
+.k-lokal { margin-bottom: .9rem; padding: .7rem 1rem; border-radius: 12px; background: var(--flate); color: var(--dus); font-size: .9375rem; }
+.k input { min-height: 2.9rem; padding: 0 .8rem; border: 1px solid #8e8e93; border-radius: 12px; background: #fff; font-variant-numeric: tabular-nums; }
+.k input:disabled { background: var(--flate); border-color: transparent; }
+.k input[aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
+.k-login { display: grid; gap: 1rem; max-width: 22rem; margin: 2rem auto; }
+.k-login label { display: grid; gap: .35rem; font-weight: 600; }
+.k-feil { color: #b3261e; }
+.k-faner { position: sticky; top: .3rem; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; border-radius: 14px; background: #e8e8ed; box-shadow: 0 0 0 .6rem #fff; }
+.k-faner button { min-height: 2.75rem; padding: 0 .4rem; border: 0; border-radius: 11px; background: none; font-size: .9375rem; font-weight: 500; }
+.k-faner button[aria-pressed="true"] { background: #fff; font-weight: 650; }
+.k-hjelp { margin: 1.1rem 0 .5rem; color: var(--dus); font-size: .9375rem; }
+.k h3 { margin: 1.6rem 0 .5rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.k-kamp { padding: .8rem 0 .5rem; border-top: 1px solid var(--strek); }
+.k-sim { font-size: .8125rem; color: var(--dus); }
+.k-lag { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .3rem 0; }
+.k-val { display: flex; gap: .4rem; flex: none; }
+.k-val button { width: 2.8rem; height: 2.8rem; padding: 0; border: 0; border-radius: 50%; background: #ececf0; font-weight: 600; }
+.k-val button[aria-pressed="true"] { background: var(--raud); color: #fff; }
+.k-kamp.ferdig .k-val button[aria-pressed="true"] { background: var(--gran); }
+.k-tekst { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--raud); font-size: .9375rem; }
+.k-spelarar { display: grid; gap: 0 2.5rem; margin-top: .75rem; }
+@media (min-width: 560px) { .k-spelarar { grid-template-columns: 1fr 1fr; } }
+.k-spelarar label { display: flex; align-items: center; justify-content: space-between; padding: .35rem 0; font-weight: 500; }
+.k-mal { white-space: nowrap; color: var(--dus); }
+.k-mal input { width: 6.5rem; text-align: right; color: var(--tekst); }
+.k-status { margin: 1.25rem 0 .8rem; font-weight: 600; }
+.k-finale { padding-bottom: 1.25rem; border-bottom: 1px solid var(--strek); }
+.k-finale label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
+.k-finale input { width: 5rem; text-align: center; font-weight: 600; }
+.k-rad { display: flex; gap: 1.25rem; align-items: center; margin-top: .6rem; }
+.k-omspel { display: flex; flex-wrap: wrap; gap: .6rem; }
+.k-omspel h3 { width: 100%; }
+.k-fare { margin-top: 2.5rem; padding-top: .5rem; border-top: 1px solid var(--strek); text-align: center; }
+
+@media (max-width: 640px) {
+  .m-tabell .brei { display: none; }
+  .m-tabell tbody .poeng { width: 4rem; }
+  .m-tabell .lag { padding-left: .7rem; }
+  .k { width: 100%; height: 100dvh; border-radius: 0; }
+  .k-faner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
