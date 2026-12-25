@@ -198,19 +198,15 @@
     { type: "ctp", namn: "Closest to pin", maks: 200 }
   ];
 
+  // To bokser under tabellen: hvem som leder, og med hvor mye
   function teiknKonkurransar() {
     $("[data-konkurransar]").innerHTML = KONK.map(function (k) {
-      var r = s ? s[k.type] : { liste: [] };
-      var h = '<article class="m-konk-kort"><header><h2>' + k.namn + "</h2><p>" +
-        (r.vinnar ? "Avgjort. 2 poeng til " + esc(namn(r.vinnar.lag)) : r.avgjort ? "Avsluttet" : "Gir laget 2 ekstra poeng") + "</p></header>";
-      if (!r.liste.length) return h + '<p class="tom">' + (r.avgjort ? "Avsluttet uten målinger." : "Ingen målinger ennå.") + "</p></article>";
-      h += "<ol>";
-      var plass = 0;
-      r.liste.forEach(function (x, i) {
-        if (!i || r.liste[i - 1].verdi !== x.verdi) plass = i + 1;
-        h += '<li class="' + (plass === 1 ? "leiar" : "") + '"><span class="nr">' + plass + "</span><span>" + esc(x.spelar.namn) + "</span><b>" + meter(x.verdi) + "</b></li>";
-      });
-      return h + "</ol></article>";
+      var r = s ? s[k.type] : { liste: [] }, topp = r.liste[0];
+      var h = '<article class="m-konk-kort' + (r.vinnar ? " avgjort" : "") + '"><h3>' + k.namn + "</h3>";
+      if (!topp) return h + '<p class="tom">Ingen ennå</p></article>';
+      var forst = r.liste.filter(function (x) { return x.verdi === topp.verdi; });
+      return h + "<strong>" + forst.map(function (x) { return esc(x.spelar.namn); }).join(" og ") + "</strong><b>" + meter(topp.verdi) + "</b>" +
+        "<p>" + (r.vinnar ? "+2 poeng til " + esc(namn(r.vinnar.lag)) : r.delt ? "Delt ledelse" : esc(namn(topp.spelar.lag))) + "</p></article>";
     }).join("");
   }
 
