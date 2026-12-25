@@ -1,4 +1,13 @@
-/* Juleturneringen – frittstående stilark, deler ingenting med resten av nettstedet */
+/* Juleturneringen – frittståande stilark, deler ingenting med resten av nettstaden */
+
+/* ───────── BAKGRUNNSBILETE ─────────
+   Byt lenkja mellom hermeteikna. Ho må gå rett til sjølve biletet.
+   --slor er kor mykje raudt som ligg over: 0% = berre biletet, 100% = berre raudt.
+   Utan bilete: skriv  --bilde: none;                                          */
+:root {
+  --bilde: url("https://images.unsplash.com/photo-1671991397943-c96b671802a1?w=2000&q=70&auto=format");
+  --slor: 55%;
+}
 
 :root {
   --raud: #a81226;
@@ -38,7 +47,7 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
 .knapp--strek { background: #e8e8ed; color: var(--tekst); }
 .knapp--strek:hover { background: #dcdce2; }
 
-/* Lagnavn med medlemmene under */
+/* Lagnamn med medlemene under */
 .lagnavn, .folk { display: block; }
 .lagnavn { font-weight: 650; line-height: 1.2; }
 .folk { color: var(--dus); font-size: .9375rem; font-weight: 400; line-height: 1.3; }
@@ -48,6 +57,10 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
   position: relative; isolation: isolate; color: #fff;
   background: radial-gradient(120% 60rem at 50% -12rem, #c9203a, var(--raud) 45%, var(--raud-mork));
   padding-bottom: clamp(5rem, 11vw, 9rem);
+}
+.m-topp::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: var(--bilde) center / cover no-repeat; opacity: calc(100% - var(--slor));
 }
 .m-sno { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .m-fonn { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: clamp(3.5rem, 8vw, 7rem); }
@@ -82,7 +95,7 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
 .m-merknad { margin-top: 1rem; text-align: center; color: rgba(255, 255, 255, .88); }
 .m-merknad:empty { display: none; }
 
-/* ── Finaler ── */
+/* ── Finalar ── */
 .m-vinnar { margin-bottom: 2rem; padding-block: .5rem 1rem; text-align: center; font-size: 1.25rem; }
 .m-vinnar strong { display: block; margin: .1rem 0 .9rem; font-size: clamp(2.6rem, 1.4rem + 6vw, 5.5rem); font-weight: 750; line-height: 1.05; letter-spacing: -.04em; }
 .m-tre, .m-semi, .m-siste { display: grid; gap: 1.5rem; }
@@ -106,21 +119,19 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
   }
 }
 
-/* ── Kamper ── */
+/* ── Kampar ── */
 .m-del { padding-block: clamp(1.75rem, 5vw, 3.25rem); }
 .m-rundar { display: grid; gap: .5rem; margin-top: 1rem; }
 @media (min-width: 860px) { .m-rundar { grid-template-columns: 1fr 1fr; } }
 .m-runde { background: #fff; border-radius: 16px; padding: .6rem .9rem .5rem; }
 .m-runde h3 { font-size: .875rem; font-weight: 600; line-height: 1.3; color: var(--dus); }
-.m-runde h3 span { margin-left: .35rem; color: var(--gran); }
-.m-runde.no { box-shadow: 0 0 0 2px var(--gran); }
-/* Én kamp per linje: lag, resultat, lag */
+/* Éin kamp per linje: lag, resultat, lag */
 .m-runde li { display: grid; grid-template-columns: 1fr 2.6rem 1fr; align-items: center; padding: .28rem 0; font-size: .9375rem; line-height: 1.25; }
 .m-runde li span:first-child { text-align: right; }
 .m-runde b { text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
 .m-runde .vinn { font-weight: 700; color: var(--gran); }
 
-/* ── Longest drive og closest to pin: to bokser under tabellen ── */
+/* ── Longest drive og closest to pin: to boksar under tabellen ── */
 .m-konk { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .75rem; }
 .m-konk-kort { min-width: 0; padding: .9rem clamp(.9rem, 2.5vw, 1.75rem); border-radius: 20px; background: #fff; color: var(--tekst); box-shadow: 0 12px 34px rgba(60, 0, 10, .2); }
 .m-konk-kort h3 { font-size: .875rem; font-weight: 600; color: var(--dus); }
