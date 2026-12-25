@@ -10,6 +10,7 @@
 }
 
 :root {
+  --topp: #5a1024; /* fargen heilt øvst, bak klokka på telefonen. Same som theme-color i mongo/index.html */
   --raud: #a81226;
   --raud-mork: #8c0f1f;
   --gran: #1c6b45;
@@ -21,12 +22,13 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--topp); }
 body {
-  margin: 0; background: var(--flate); color: var(--tekst);
+  margin: 0; background: var(--topp); color: var(--tekst);
   font: 400 1.0625rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -.01em; -webkit-font-smoothing: antialiased;
 }
+main { min-height: 100vh; background: var(--flate); }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 button, input { font: inherit; color: inherit; letter-spacing: inherit; }
@@ -62,11 +64,17 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
   content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background: var(--bilde) center / cover no-repeat; opacity: calc(100% - var(--slor));
 }
+/* Biletet glir over i toppfargen, så det ikkje blir ei stripe mot statuslinja */
+.m-topp::after {
+  content: ""; position: absolute; inset: 0 0 auto; z-index: -2; height: calc(9rem + env(safe-area-inset-top)); pointer-events: none;
+  background: linear-gradient(var(--topp) env(safe-area-inset-top), transparent);
+}
 .m-sno { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .m-fonn { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: clamp(3.5rem, 8vw, 7rem); }
-.m-hovud { padding-block: clamp(1.25rem, 5vh, 3rem) 0; text-align: center; }
-.m-hovud h1 { font-size: clamp(2.3rem, 1.4rem + 4.4vw, 4.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
-.m-hovud p { padding-bottom: 1rem; font-size: 1.1875rem; color: rgba(255, 255, 255, .88); }
+.m-hovud { padding-block: calc(env(safe-area-inset-top) + clamp(.6rem, 2vh, 1.5rem)) clamp(.75rem, 2vh, 1.25rem); text-align: center; }
+.m-hovud h1 { line-height: 0; }
+.m-hovud h1 img { width: min(100%, 36rem); height: auto; }
+.m-hovud p { padding-top: .75rem; font-size: 1.1875rem; color: rgba(255, 255, 255, .88); }
 
 .m-hovud p:empty { display: none; }
 
