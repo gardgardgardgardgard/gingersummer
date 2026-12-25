@@ -5,13 +5,18 @@
    --slor er kor mykje raudt som ligg over: 0% = berre biletet, 100% = berre raudt.
    Utan bilete: skriv  --bilde: none;                                          */
 :root {
-  --bilde: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOnKV23qpe7smwUgY81uGqPw6KinB1CK5kHIf8XQ6StipxSooIRoldeXom&s=10");
+  --bilde: url("https://images.unsplash.com/photo-1671991397943-c96b671802a1?w=2000&q=70&auto=format");
   --slor: 55%;
 }
 
 :root {
   --topp: #5a1024; /* fargen heilt øvst, bak klokka på telefonen. Same som theme-color i mongo/index.html */
   --raud: #a81226;
+  /* Tittel, tabell og dei to boksane skal få plass på éin skjerm: tittelen tek
+     ein fast del av høgda, og dei seks tabellradene deler det som er att. */
+  --hogd: 100vh;
+  --tittel: clamp(4.5rem, calc(var(--hogd) * .17), 13rem);
+  --rad: clamp(2.6rem, calc((var(--hogd) - var(--tittel) - 11.5rem) / 6), 5.25rem);
   --raud-mork: #8c0f1f;
   --gran: #1c6b45;
   --tekst: #1d1d1f;
@@ -22,6 +27,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+@supports (height: 1svh) { :root { --hogd: 100svh; } }
 html { -webkit-text-size-adjust: 100%; background: var(--topp); }
 body {
   margin: 0; background: var(--topp); color: var(--tekst);
@@ -58,7 +64,7 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
 .m-topp {
   position: relative; isolation: isolate; color: #fff;
   background: radial-gradient(120% 60rem at 50% -12rem, #c9203a, var(--raud) 45%, var(--raud-mork));
-  padding-bottom: clamp(5rem, 11vw, 9rem);
+  padding-bottom: clamp(1.1rem, 4.5vh, 3.5rem); padding-bottom: clamp(1.1rem, 4.5svh, 3.5rem);
 }
 .m-topp::before {
   content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
@@ -70,10 +76,10 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
   background: linear-gradient(var(--topp) env(safe-area-inset-top), transparent);
 }
 .m-sno { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-.m-fonn { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: clamp(3.5rem, 8vw, 7rem); }
-.m-hovud { padding-block: calc(env(safe-area-inset-top) + clamp(.6rem, 2vh, 1.5rem)) clamp(.75rem, 2vh, 1.25rem); text-align: center; }
+.m-fonn { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: clamp(2.5rem, 9vh, 6rem); }
+.m-hovud { padding-block: calc(env(safe-area-inset-top) + clamp(.35rem, 1.2vh, 1rem)) clamp(.35rem, 1.2vh, 1rem); text-align: center; }
 .m-hovud h1 { line-height: 0; }
-.m-hovud h1 img { width: min(100%, 36rem); height: auto; }
+.m-hovud h1 img { width: auto; max-width: 100%; height: var(--tittel); object-fit: contain; }
 .m-hovud p { padding-top: .75rem; font-size: 1.1875rem; color: rgba(255, 255, 255, .88); }
 
 .m-hovud p:empty { display: none; }
@@ -86,13 +92,13 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
 ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
 /* ── Tabell ── */
-.m-kort { background: #fff; color: var(--tekst); border-radius: 24px; padding: .4rem clamp(.5rem, 2vw, 1.75rem); box-shadow: 0 18px 50px rgba(60, 0, 10, .22); }
+.m-kort { background: #fff; color: var(--tekst); border-radius: 24px; padding: 0 clamp(.5rem, 2vw, 1.75rem); box-shadow: 0 18px 50px rgba(60, 0, 10, .22); }
 .m-tabell { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .m-tabell abbr { text-decoration: none; }
-.m-tabell th, .m-tabell td { text-align: center; padding: .4rem; }
-.m-tabell thead th { height: 2.75rem; white-space: nowrap; font-size: .8125rem; font-weight: 500; color: var(--dus); }
+.m-tabell th, .m-tabell td { text-align: center; padding: 0 .4rem; }
+.m-tabell thead th { height: 1.9rem; white-space: nowrap; font-size: .8125rem; font-weight: 500; color: var(--dus); }
 .m-tabell .lag { padding-left: .9rem; text-align: left; }
-.m-tabell tbody td, .m-tabell tbody th { height: clamp(4.1rem, 9.4vh, 5.25rem); border-top: 1px solid var(--strek); font-weight: 400; }
+.m-tabell tbody td, .m-tabell tbody th { height: var(--rad); border-top: 1px solid var(--strek); font-weight: 400; }
 .m-tabell tbody .lagnavn { font-size: clamp(1.1875rem, 1rem + .8vw, 1.5rem); letter-spacing: -.02em; }
 .m-tabell tbody .plass { width: 2.75rem; padding-inline: 0; }
 .m-tabell .plass span:not(.visuelt-skjult) { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; font-weight: 650; }
@@ -140,14 +146,15 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; line-he
 .m-runde .vinn { font-weight: 700; color: var(--gran); }
 
 /* ── Longest drive og closest to pin: to boksar under tabellen ── */
-.m-konk { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .75rem; }
-.m-konk-kort { min-width: 0; padding: .9rem clamp(.9rem, 2.5vw, 1.75rem); border-radius: 20px; background: #fff; color: var(--tekst); box-shadow: 0 12px 34px rgba(60, 0, 10, .2); }
+.m-konk { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .6rem; }
+.m-konk-kort { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: .5rem; min-width: 0; min-height: 5rem; padding: .4rem clamp(.9rem, 2.5vw, 1.75rem); border-radius: 20px; background: #fff; color: var(--tekst); box-shadow: 0 12px 34px rgba(60, 0, 10, .2); }
+.m-konk-kort h3, .m-konk-kort p { width: 100%; line-height: 1.25; }
 .m-konk-kort h3 { font-size: .875rem; font-weight: 600; color: var(--dus); }
-.m-konk-kort strong { display: block; margin-top: .15rem; font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+.m-konk-kort strong { font-size: clamp(1.125rem, 1rem + .7vw, 1.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
 .m-konk-kort b { font-size: 1.0625rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--raud); }
 .m-konk-kort.avgjort b { color: var(--gran); }
-.m-konk-kort p { font-size: .875rem; line-height: 1.3; color: var(--dus); }
-.m-konk-kort .tom { margin-top: .15rem; font-size: 1.0625rem; }
+.m-konk-kort p { font-size: .8125rem; color: var(--dus); }
+.m-konk-kort .tom { font-size: 1.0625rem; }
 
 .m-slutt { display: grid; justify-items: center; padding-block: 1.5rem calc(3.5rem + env(safe-area-inset-bottom)); }
 
@@ -202,8 +209,11 @@ html:has(.k[open]) { overflow: hidden; }
 
 @media (max-width: 640px) {
   .m-tabell .brei { display: none; }
-  .m-tabell tbody .poeng { width: 4rem; }
-  .m-tabell .lag { padding-left: .7rem; }
+  .m-tabell tbody .poeng { width: 3.4rem; }
+  .m-tabell .lag { padding-left: .6rem; padding-right: 0; }
+  .m-tabell tbody .lagnavn { font-size: clamp(.9375rem, 4.4vw, 1.1875rem); white-space: nowrap; }
+  .m-tabell .folk { font-size: .875rem; }
+  .m-tabell th, .m-tabell td { padding-inline: .25rem; }
   .k { width: 100%; height: 100dvh; border-radius: 0; }
   .k-faner { grid-template-columns: 1fr 1fr; }
 }
