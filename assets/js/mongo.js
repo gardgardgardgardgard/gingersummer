@@ -235,8 +235,8 @@
       B = c.clientWidth; H = c.clientHeight;
       c.width = B * d; c.height = H * d;
       g.setTransform(d, 0, 0, d, 0, 0);
-      var n = Math.min(90, Math.round(B * H / 14000));
-      while (fnugg.length < n) fnugg.push({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2, f: Math.random() * 6.3 });
+      var n = Math.min(320, Math.round(B * H / (B < 700 ? 1500 : 3000)));
+      while (fnugg.length < n) fnugg.push({ x: Math.random(), y: Math.random(), r: .8 + Math.pow(Math.random(), 2.2) * 3.6, f: Math.random() * 6.3 });
       fnugg.length = n;
     }
     function steg(t) {
@@ -247,7 +247,7 @@
       fnugg.forEach(function (p) {
         p.y += dt * (8 + p.r * 9) / H;
         if (p.y > 1.01) { p.y = -.01; p.x = Math.random(); }
-        g.globalAlpha = .2 + p.r * .17;
+        g.globalAlpha = Math.min(.9, .3 + p.r * .17);
         g.beginPath();
         g.arc(p.x * B + Math.sin(t / 2600 + p.f) * 12, p.y * H, p.r, 0, 6.3);
         g.fill();
