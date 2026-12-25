@@ -32,7 +32,8 @@ var ARK = {
   grupper: 'Grupper',
   kampar: 'Kampar',
   sluttspel: 'Sluttspel',
-  innstillingar: 'Innstillingar'
+  innstillingar: 'Innstillingar',
+  mongo: 'Mongo'
 };
 var KOL = ['ID', 'Tidspunkt', 'Lagnamn', 'Spelar 1', 'Spelar 2', 'Mobil', 'E-post', 'Melding', 'Status', 'Betalt', 'Notat'];
 var STATUS = { pameldt: 'Påmeldt', venteliste: 'Venteliste', trekt: 'Trekt' };
@@ -47,6 +48,12 @@ function doGet(e) {
   var nokkel = 'gs_' + type;
   var lagra = cache.get(nokkel);
   if (lagra) return json_(JSON.parse(lagra));
+
+  if (type === 'mongo') {
+    var mongo = mongoData_();
+    cache.put(nokkel, JSON.stringify(mongo), 4);
+    return json_(mongo);
+  }
 
   var inn = innstillingar_();
   var lag = alleLag_().filter(function (l) { return l.status !== 'trekt'; });
@@ -174,6 +181,8 @@ function admin_(d) {
     case 'kampar_lag': return medLas_(function () { lagKampar(); return adminData_(); });
     case 'kamp_lagre': return medLas_(function () { return kampLagre_(ARK.kampar, d.rad, d.hol1, d.hol2); });
     case 'sluttspel_lagre': return medLas_(function () { return sluttspelLagre_(d.rader || []); });
+    case 'mongo_lagre': return medLas_(function () { return mongoLagre_(d); });
+    case 'mongo_nullstill': return medLas_(mongoNullstill_);
     case 'innstillingar_lagre': return medLas_(function () { return innstillingarLagre_(d.verdiar || {}); });
   }
   return { ok: false, feil: 'Ukjend handling.' };
@@ -299,6 +308,62 @@ function innstillingarLagre_(v) {
   });
   tomCache_();
   return adminData_();
+}
+
+/* ═════════════════════════ gingersummer.no/mongo ═════════════════════════
+   Eiga fane «Mongo» (blir laga automatisk). Éi rad per resultat:
+     g1–g15 gruppekampar, sf1/sf2/bf/f finalar, ld/ctp + spelarnummer målingar,
+     ldx/ctpx konkurransen er avgjord, tb + lagnummer omspel ved heilt like lag. */
+
+var MONGO_KOL = ['Nøkkel', 'Verdi 1', 'Verdi 2', 'Lag 1', 'Lag 2'];
+
+function mongoData_() {
+  var ut = {};
+  hentRader_(ARK.mongo).forEach(function (r) {
+    if (s_(r[0])) ut[s_(r[0])] = { v1: r[1], v2: r[2], lag1: r[3], lag2: r[4] };
+  });
+  return { ok: true, mongo: ut };
+}
+
+function mongoLagre_(d) {
+  var n = s_(d.nokkel);
+  var tom = d.v1 === '' || d.v1 == null;
+  var v1 = Number(d.v1), v2 = Number(d.v2), l1 = Number(d.lag1), l2 = Number(d.lag2);
+  var heil = function (v, min, maks) { return v === Math.floor(v) && v >= min && v <= maks; };
+  var gruppe = /^g([1-9]|1[0-5])$/.test(n), finale = /^(sf[12]|bf|f)$/.test(n);
+  var ld = /^ld([1-9]|1[0-2])$/.test(n), ctp = /^ctp([1-9]|1[0-2])$/.test(n);
+  if (!gruppe && !finale && !ld && !ctp && !/^((ld|ctp)x|tb[1-6])$/.test(n)) return { ok: false, feil: 'Ukjent resultat.' };
+
+  var rad = [n, v1, '', '', ''];
+  if (!tom) {
+    if (gruppe || finale) {
+      if (d.v2 === '' || d.v2 == null) return { ok: false, feil: 'Begge lagene må ha et resultat.' };
+      if (!heil(l1, 1, 6) || !heil(l2, 1, 6) || l1 === l2) return { ok: false, feil: 'Ugyldige lag.' };
+      if (gruppe && !(heil(v1, 0, 3) && heil(v2, 0, 3) && v1 + v2 <= 3)) return { ok: false, feil: 'En gruppekamp er på 3 hull.' };
+      if (finale && !(heil(v1, 0, 18) && heil(v2, 0, 18))) return { ok: false, feil: 'Skriv vunne hull som hele tall.' };
+      if (finale && v1 === v2) return { ok: false, feil: 'Finalekamper må ha en vinner.' };
+      rad = [n, v1, v2, l1, l2];
+    } else if (ld && !(v1 > 0 && v1 <= 500)) return { ok: false, feil: 'Lengden må være mellom 0 og 500 meter.' };
+    else if (ctp && !(v1 >= 0 && v1 <= 200)) return { ok: false, feil: 'Avstanden må være mellom 0 og 200 meter.' };
+    else if (!ld && !ctp && !heil(v1, 1, 6)) return { ok: false, feil: 'Ugyldig verdi.' };
+  }
+
+  var ark = lagArk_(ARK.mongo, MONGO_KOL);
+  var i = -1;
+  hentRader_(ARK.mongo).forEach(function (r, j) { if (s_(r[0]) === n) i = j; });
+  if (tom) { if (i >= 0) ark.deleteRow(i + 2); }
+  else ark.getRange(i >= 0 ? i + 2 : ark.getLastRow() + 1, 1, 1, 5).setValues([rad]);
+  SpreadsheetApp.flush();
+  tomCache_();
+  return mongoData_();
+}
+
+function mongoNullstill_() {
+  lagArk_(ARK.mongo, MONGO_KOL);
+  skrivRader_(ARK.mongo, [], 5);
+  SpreadsheetApp.flush();
+  tomCache_();
+  return mongoData_();
 }
 
 /* ═════════════════════════ Verktøy (kan òg køyrast frå editoren) ═════════════════════════ */
@@ -534,7 +599,7 @@ function medLas_(fn) {
   try { return fn(); } finally { las.releaseLock(); }
 }
 
-function tomCache_() { CacheService.getScriptCache().removeAll(['gs_data', 'gs_status']); }
+function tomCache_() { CacheService.getScriptCache().removeAll(['gs_data', 'gs_status', 'gs_mongo']); }
 function hol_(v) { if (v === '' || v == null) return ''; var n = Number(v); return isNaN(n) ? '' : Math.max(0, Math.min(9, Math.round(n))); }
 function ja_(v) { return /^(ja|yes|true|1)$/i.test(s_(v)); }
 function s_(v) { return String(v == null ? '' : v).trim(); }
