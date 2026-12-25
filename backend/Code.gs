@@ -337,14 +337,14 @@ function mongoLagre_(d) {
   var rad = [n, v1, '', '', ''];
   if (!tom) {
     if (gruppe || finale) {
-      if (d.v2 === '' || d.v2 == null) return { ok: false, feil: 'Begge lagene må ha et resultat.' };
+      if (d.v2 === '' || d.v2 == null) return { ok: false, feil: 'Begge laga må ha eit resultat.' };
       if (!heil(l1, 1, 6) || !heil(l2, 1, 6) || l1 === l2) return { ok: false, feil: 'Ugyldige lag.' };
-      if (gruppe && !(heil(v1, 0, 3) && heil(v2, 0, 3) && v1 + v2 <= 3)) return { ok: false, feil: 'En gruppekamp er på 3 hull.' };
-      if (finale && !(heil(v1, 0, 18) && heil(v2, 0, 18))) return { ok: false, feil: 'Skriv vunne hull som hele tall.' };
-      if (finale && v1 === v2) return { ok: false, feil: 'Finalekamper må ha en vinner.' };
+      if (gruppe && !(heil(v1, 0, 3) && heil(v2, 0, 3) && v1 + v2 <= 3)) return { ok: false, feil: 'Ein gruppekamp er på 3 hol.' };
+      if (finale && !(heil(v1, 0, 18) && heil(v2, 0, 18))) return { ok: false, feil: 'Skriv vunne hol som heile tal.' };
+      if (finale && v1 === v2) return { ok: false, feil: 'Finalekampar må ha ein vinnar.' };
       rad = [n, v1, v2, l1, l2];
-    } else if (ld && !(v1 > 0 && v1 <= 500)) return { ok: false, feil: 'Lengden må være mellom 0 og 500 meter.' };
-    else if (ctp && !(v1 >= 0 && v1 <= 200)) return { ok: false, feil: 'Avstanden må være mellom 0 og 200 meter.' };
+    } else if (ld && !(v1 > 0 && v1 <= 500)) return { ok: false, feil: 'Lengda må vere mellom 0 og 500 meter.' };
+    else if (ctp && !(v1 >= 0 && v1 <= 200)) return { ok: false, feil: 'Avstanden må vere mellom 0 og 200 meter.' };
     else if (!ld && !ctp && !heil(v1, 1, 6)) return { ok: false, feil: 'Ugyldig verdi.' };
   }
 
