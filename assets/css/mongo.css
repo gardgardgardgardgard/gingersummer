@@ -5,7 +5,7 @@
    --slor er kor mykje raudt som ligg over: 0% = berre biletet, 100% = berre raudt.
    Utan bilete: skriv  --bilde: none;                                          */
 :root {
-  --bilde: url("https://www.google.com/search?q=twin+towers+most+famous+photo&sca_esv=45cddb0a3201c6ca&udm=2&biw=1536&bih=674&sxsrf=AKL5yDh9ZE7Xg6MPqSv0_k1VQ0SZZvS2Aw%3A1798226576642&ei=kMIua5neJs39wPAP3o2buAY&ved=2ahUKEwiZ5s2CpO-YAxXNPhAIHd7GBmcQ4dUDegQIBxAM&uact=5&oq=twin+towers+most+famous+photo&gs_lp=Egtnd3Mtd2l6LWltZyIddHdpbiB0b3dlcnMgbW9zdCBmYW1vdXMgcGhvdG9IzhtQ_AFYwhlwAXgAkAEAmAFSoAHXCKoBAjE4uAEDyAEA-AEBmAINoALlBsICEBAAGIAEGIoFGEMYsQMYgwHCAgYQABgHGB7CAgUQABiABMICChAAGIAEGIoFGEPCAgQQABgewgIGEAAYCBgemAMAiAYBkgcCMTOgB9YasgcCMTK4B9wGwgcHMC4yLjkuMsgHQ4AIAQ&sclient=gws-wiz-img#sv=CAMSUxoyKhBlLWU5Y0thb3ZGSVlMYS1NMg5lOWNLYW92RklZTGEtTToOZjJVUUxMY2pCZnpjbE0gBCoXCgFzEhBlLWU5Y0thb3ZGSVlMYS1NGAEwAVACGAcgporBvApKCBACGAEgAigB");
+  --bilde: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOnKV23qpe7smwUgY81uGqPw6KinB1CK5kHIf8XQ6StipxSooIRoldeXom&s=10");
   --slor: 55%;
 }
 
