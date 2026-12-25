@@ -8,7 +8,7 @@
     { nr: 2, namn: "Orderud-sokken", spelarar: ["Olav", "Ullaland"] },
     { nr: 3, namn: "Titanic Badevakt", spelarar: ["Hilding", "Gard"] },
     { nr: 4, namn: "Tsjernobyl HMS", spelarar: ["Sundbye", "Bauge"] },
-    { nr: 5, namn: "Donner Catering", spelarar: ["Nilsen", "Fredrik"] },
+    { nr: 5, namn: "Hindenburg Røykelag", spelarar: ["Nilsen", "Fredrik"] },
     { nr: 6, namn: "Pompeii Brannvern", spelarar: ["Ole K", "Betten"] }
   ];
   var HOL = 3;        // hol per kamp i gruppespelet
