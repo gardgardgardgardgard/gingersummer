@@ -73,3 +73,13 @@ Resultatsiden oppdaterer seg selv hvert 4. sekund.
 - `index.html?forhandsvis` viser siden som om påmeldingen var åpen. Dette endrer bare visningen, og innsending blir fortsatt avvist før 6. desember kl. 15.00.
 - `resultater/?demo` viser resultatsiden med prøvedata.
 - Lokalt kan dere åpne `index.html` direkte, eller kjøre `python -m http.server 8000` i mappen og gå til http://localhost:8000.
+
+## Privat juleturnering (gingersummer.no/mongo)
+
+Privat side med eige design, utan kopling til GingerSummer-profilen: tabell, finaletre, longest drive og closest to pin. Filene er `mongo/index.html`, `assets/js/mongo.js`, `assets/js/mongo-logikk.js` (lag og reglar) og `assets/css/mongo.css`.
+
+**Før sida blir publisert:** lim inn heile `backend/Code.gs` i Apps Script på nytt og velg **Implementer → Administrer implementeringer → rediger → Ny versjon**. Resultata hamnar i ei eiga fane, *Mongo*, som blir laga automatisk.
+
+**Teste lokalt:** køyr `py -m http.server 8123 --bind 127.0.0.1` i prosjektmappa og opne `http://localhost:8123/mongo/`. Lokalt blir alt lagra berre i nettlesaren. Med `?live` bak adressa bruker sida den ekte lagringa.
+
+**Konferansier:** trykk på knappen nedst på sida og logg inn med admin-brukaren. Før vunne hol i kvar kamp og målingane i longest drive og closest to pin. Finalane kjem øvst når alle 15 kampane er førte og begge konkurransane er avslutta.
